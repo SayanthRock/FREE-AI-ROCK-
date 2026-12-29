@@ -196,4 +196,4 @@ Designed and developed in Kerala, India.
 - AI chat works free with no API key and no login (Pollinations free endpoint, rate-limited).
 - Voice: Speak button (speech recognition where the browser supports it) and Listen on replies.
 - Optional GitHub login is verified for real via `api.github.com/user`; token stays in the browser.
-- Firebase is not wired and no fake login is shown; see `docs/DEPLOY.md`.
+- Google login (Firebase Authentication, free) is wired in Settings; it turns on once the owner adds the Firebase web config in Vercel env — until then the UI honestly says setup is pending, no fake login. See `docs/DEPLOY.md`.
