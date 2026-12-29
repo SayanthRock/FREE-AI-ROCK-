@@ -96,7 +96,9 @@ test.describe('FREE AI ROCK browser smoke', () => {
     await openSettings(page);
     await page.locator('#ghToken').fill('test-token');
     await page.locator('#ghLogin').click();
-    await expect(page.locator('#ghStatus')).toContainText('Logged in as @SayanthRock');
+    await expect(page.locator('#ghStatus')).toContainText('Logged in with GitHub.');
+    await expect(page.locator('#ghStatus')).not.toContainText('SayanthRock');
+    await expect(page.locator('#ghToken')).toHaveValue('');
   });
 
   test('google login honestly reports pending setup without firebase config', async ({ page }) => {
@@ -142,12 +144,38 @@ test.describe('FREE AI ROCK browser smoke', () => {
     await openSettings(page);
     await expect(page.locator('#googleStatus')).toContainText('Not logged in with Google');
     await page.locator('#googleLogin').click();
-    await expect(page.locator('#googleStatus')).toContainText('Logged in with Google as Test User');
+    await expect(page.locator('#googleStatus')).toContainText('Logged in with Google.');
+    await expect(page.locator('#googleStatus')).not.toContainText('Test User');
     await expect(page.locator('#googleLogout')).toBeVisible();
     await page.locator('#googleLogout').click();
     await expect(page.locator('#googleStatus')).toContainText('Logged out of Google');
     const config = await page.evaluate(() => window.__firebaseConfig);
     expect(config.projectId).toBe('example');
+  });
+
+  test('saved keys and account names are not shown in settings', async ({ page }) => {
+    await page.addInitScript(() => {
+      localStorage.setItem('free-ai-rock-config', JSON.stringify({
+        endpoint: '/mock/v1/chat/completions',
+        apiKey: 'browser-test-key',
+        ghToken: 'browser-test-token',
+        ghUser: 'SomeUser',
+        theme: 'dark'
+      }));
+    });
+    await page.goto(appUrl);
+    await openSettings(page);
+    await expect(page.locator('#key')).toHaveValue('');
+    await expect(page.locator('#ghToken')).toHaveValue('');
+    await expect(page.locator('#endpoint')).toHaveValue('');
+    await expect(page.locator('#ghStatus')).toContainText('Logged in with GitHub.');
+    await expect(page.locator('#ghStatus')).not.toContainText('SomeUser');
+    await page.locator('#saveSettings').click();
+    const cfg = await page.evaluate(() => JSON.parse(localStorage.getItem('free-ai-rock-config')));
+    expect(cfg.apiKey).toBe('browser-test-key');
+    expect(cfg.ghToken).toBe('browser-test-token');
+    expect(cfg.endpoint).toBe('/mock/v1/chat/completions');
+    expect(cfg.ghUser).toBeUndefined();
   });
 
   test('switches dark, light, and system themes', async ({ page }) => {
@@ -165,5 +193,39 @@ test.describe('FREE AI ROCK browser smoke', () => {
     await page.locator('#theme').selectOption('system');
     await page.locator('#saveSettings').click();
     await expect(page.locator('html')).toHaveAttribute('data-theme', /light|dark/);
+  });
+});
+
+test.describe('FREE AI ROCK UI/UX improvements', () => {
+  test('model picker and top actions stay visible on a phone', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 780 });
+    await page.goto(appUrl);
+    await expect(page.locator('#model')).toBeVisible();
+    await expect(page.locator('#rename')).toBeVisible();
+    await expect(page.locator('#topSettings')).toBeVisible();
+    await expect(page.locator('#mic')).toBeVisible();
+  });
+
+  test('send enables only with text, composer grows, Escape closes settings', async ({ page }) => {
+    await page.goto(appUrl);
+    await expect(page.locator('#send')).toBeDisabled();
+    await page.locator('#prompt').fill('line one\nline two\nline three\nline four');
+    await expect(page.locator('#send')).toBeEnabled();
+    const height = await page.locator('#prompt').evaluate(el => el.getBoundingClientRect().height);
+    expect(height).toBeGreaterThan(70);
+    await openSettings(page);
+    await expect(page.locator('#modal')).toHaveClass(/open/);
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#modal')).not.toHaveClass(/open/);
+  });
+
+  test('settings fields fit a phone screen without sideways overflow', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 780 });
+    await page.goto(appUrl);
+    await openSettings(page);
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(overflow).toBeLessThanOrEqual(0);
+    await expect(page.locator('#ghToken')).toBeVisible();
+    await expect(page.locator('#key')).toBeVisible();
   });
 });

@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       release_tag:
-        description: 'Release tag to create, for example v1.0.3'
+        description: 'Release tag to create, for example v1.0.5'
         required: false
         default: ''
       release_name:
@@ -24,38 +24,31 @@ jobs:
   build:
     name: Build Release
     runs-on: ubuntu-latest
-
     permissions:
       contents: write
-
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
-
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
-
       - name: Resolve Release Metadata
         id: release_meta
         run: |
           set -euo pipefail
-
           VERSION_NAME="$(grep -E 'versionName = "[^"]+"' app/build.gradle.kts | sed -E 's/.*versionName = "([^"]+)".*/\1/')"
           if [ -z "$VERSION_NAME" ]; then
             echo "::error::Could not read versionName from app/build.gradle.kts"
             exit 1
           fi
-
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ -n "${{ inputs.release_tag }}" ]; then
             TAG="${{ inputs.release_tag }}"
           elif [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
@@ -63,40 +56,26 @@ jobs:
           else
             TAG="v$VERSION_NAME"
           fi
-
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ -n "${{ inputs.release_name }}" ]; then
             NAME="${{ inputs.release_name }}"
           else
             NAME="FREE-AI-ROCK $TAG"
           fi
-
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
           echo "name=$NAME" >> "$GITHUB_OUTPUT"
-          echo "Release tag: $TAG"
-          echo "Release name: $NAME"
-
+          echo "version=$VERSION_NAME" >> "$GITHUB_OUTPUT"
       - name: Ensure release tag exists
         run: |
           set -euo pipefail
           TAG="${{ steps.release_meta.outputs.tag }}"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
           if git ls-remote --exit-code --tags origin "$TAG" >/dev/null 2>&1; then
             echo "Tag $TAG already exists."
           else
             git tag -a "$TAG" -m "Release $TAG" "${GITHUB_SHA}"
             git push origin "$TAG"
-            echo "Created tag $TAG."
           fi
-
-      - name: Print Android SDK environment
-        run: |
-          echo "ANDROID_HOME=$ANDROID_HOME"
-          echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT"
-          ls "$ANDROID_HOME/platforms" || true
-          ls "$ANDROID_HOME/build-tools" || true
-
       - name: Prepare optional release signing
         id: signing
         env:
@@ -106,34 +85,29 @@ jobs:
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           set -euo pipefail
-
           if [ -z "${KEYSTORE_BASE64:-}" ] || [ -z "${KEY_ALIAS:-}" ] || [ -z "${STORE_PASSWORD:-}" ] || [ -z "${KEY_PASSWORD:-}" ]; then
             echo "enabled=false" >> "$GITHUB_OUTPUT"
-            echo "Signing secrets are incomplete. Building unsigned release artifacts."
+            echo "::warning::Signing secrets incomplete. Publishing an installable debug-signed test APK instead of an unsigned release APK."
             exit 0
           fi
-
-          python3 scripts/decode_keystore_secret.py "$KEYSTORE_BASE64" release-keystore.jks
-
-          if ! keytool -list \
-            -keystore release-keystore.jks \
-            -storepass "$STORE_PASSWORD" \
-            -alias "$KEY_ALIAS" >/dev/null 2>&1; then
-            echo "::error::Release signing secrets are present but invalid. Run the Keystore Secret Check workflow for details."
-            exit 1
+          if ! python3 scripts/decode_keystore_secret.py "$KEYSTORE_BASE64" release-keystore.jks; then
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Keystore secret could not be decoded. Publishing an installable debug-signed test APK."
+            exit 0
           fi
-
+          if ! keytool -list -keystore release-keystore.jks -storepass "$STORE_PASSWORD" -alias "$KEY_ALIAS" >/dev/null 2>&1; then
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Release signing secrets are invalid. Publishing an installable debug-signed test APK."
+            exit 0
+          fi
           echo "enabled=true" >> "$GITHUB_OUTPUT"
-          echo "Release signing is enabled."
-
-      - name: Build Release Bundle and APK
+      - name: Build APK and bundle
         env:
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           set -euo pipefail
-
           SIGNING_ARGS=()
           if [ "${{ steps.signing.outputs.enabled }}" = "true" ]; then
             SIGNING_ARGS+=("-PFREE_AI_ROCK_STORE_FILE=$PWD/release-keystore.jks")
@@ -141,15 +115,21 @@ jobs:
             SIGNING_ARGS+=("-PFREE_AI_ROCK_KEY_ALIAS=$KEY_ALIAS")
             SIGNING_ARGS+=("-PFREE_AI_ROCK_KEY_PASSWORD=$KEY_PASSWORD")
           fi
-
-          gradle bundleRelease assembleRelease \
+          gradle bundleRelease assembleRelease assembleDebug \
             -Pandroid.useAndroidX=true \
             -Pandroid.suppressUnsupportedCompileSdk=35 \
-            --no-daemon \
-            --warning-mode all \
-            --stacktrace \
+            --no-daemon --stacktrace \
             "${SIGNING_ARGS[@]}" 2>&1 | tee android-release-build.log
-
+          mkdir -p release-apk
+          TAG="${{ steps.release_meta.outputs.tag }}"
+          if [ "${{ steps.signing.outputs.enabled }}" = "true" ]; then
+            cp app/build/outputs/apk/release/*.apk "release-apk/FREE-AI-ROCK-$TAG.apk"
+          else
+            cp app/build/outputs/apk/debug/*.apk "release-apk/FREE-AI-ROCK-$TAG-install-test.apk"
+          fi
+          cp app/build/outputs/bundle/release/*.aab "release-apk/FREE-AI-ROCK-$TAG.aab" || true
+          ls -l release-apk
+          sha256sum release-apk/* | tee release-apk/SHA256SUMS.txt
       - name: Upload Release Build Log
         if: always()
         uses: actions/upload-artifact@v4
@@ -157,17 +137,6 @@ jobs:
           name: FREE-AI-ROCK-release-build-log
           path: android-release-build.log
           if-no-files-found: warn
-
-      - name: Upload Release Artifacts
-        uses: actions/upload-artifact@v4
-        with:
-          name: FREE-AI-ROCK-release-artifacts
-          path: |
-            app/build/outputs/apk/release/*.apk
-            app/build/outputs/bundle/release/*.aab
-            app/build/outputs/mapping/release/mapping.txt
-          if-no-files-found: warn
-
       - name: Create or Update GitHub Release
         uses: softprops/action-gh-release@v2
         with:
@@ -175,8 +144,12 @@ jobs:
           name: ${{ steps.release_meta.outputs.name }}
           target_commitish: ${{ github.sha }}
           files: |
-            app/build/outputs/apk/release/*.apk
-            app/build/outputs/bundle/release/*.aab
-            app/build/outputs/mapping/release/mapping.txt
-          generate_release_notes: true
-          fail_on_unmatched_files: false
+            release-apk/*.apk
+            release-apk/*.aab
+            release-apk/SHA256SUMS.txt
+          body: |
+            FREE-AI-ROCK Android ${{ steps.release_meta.outputs.tag }}
+
+            Download the .apk file below and install it on your phone.
+            If the file name says install-test, it is a debug-signed test build because release signing secrets are not set up yet.
+          fail_on_unmatched_files: true
