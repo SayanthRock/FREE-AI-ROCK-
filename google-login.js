@@ -26,8 +26,8 @@ function showSignedIn(user) {
     logoutButton.hidden = false;
     logoutButton.disabled = false;
   }
-  // Show the display name only; the email address is not put on screen.
-  setStatus('Logged in with Google as ' + (user.displayName || 'Google user') + '.');
+  // Personal details (name, email) are never put on screen.
+  setStatus('Logged in with Google.');
 }
 
 function friendlyError(error) {

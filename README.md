@@ -59,7 +59,7 @@ Settings
 
 1. Download the latest APK from the [Releases](https://github.com/SayanthRock/FREE-AI-ROCK-/releases) page.
 2. Open FREE-AI-ROCK on your Android device.
-3. Enter your GitHub Personal Access Token and Gemini API key in the secure setup screen.
+3. Enter your GitHub token and Gemini API key in the secure setup screen.
 4. Open **Code AI**, paste a GitHub raw/blob file URL, and summarize the file.
 5. Open **PR Review**, enter owner, repo, and PR number, then summarize the diff.
 6. Use **Settings** to switch between System Auto, Light, and Dark UI modes.
