@@ -35,6 +35,14 @@ async function mockStreamingProvider(page) {
   });
 }
 
+async function openSettings(page) {
+  const needsOpen = await page.evaluate(() => window.innerWidth <= 760 && !document.querySelector('#sidebar').classList.contains('open'));
+  if (needsOpen) {
+    await page.locator('#open').click();
+  }
+  await page.locator('#settings').click();
+}
+
 test.describe('FREE AI ROCK browser smoke', () => {
   test('starts a chat, persists it, and renders streamed text', async ({ page }) => {
     await seedSettings(page);
@@ -80,7 +88,7 @@ test.describe('FREE AI ROCK browser smoke', () => {
       await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ login: 'SayanthRock' }) });
     });
     await page.goto(appUrl);
-    await page.locator('#settings').click();
+    await openSettings(page);
     await page.locator('#ghToken').fill('test-token');
     await page.locator('#ghLogin').click();
     await expect(page.locator('#ghStatus')).toContainText('Logged in as @SayanthRock');
@@ -89,15 +97,15 @@ test.describe('FREE AI ROCK browser smoke', () => {
   test('switches dark, light, and system themes', async ({ page }) => {
     await seedSettings(page);
     await page.goto(appUrl);
-    await page.locator('#settings').click();
+    await openSettings(page);
     await page.locator('#theme').selectOption('light');
     await page.locator('#saveSettings').click();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-    await page.locator('#settings').click();
+    await openSettings(page);
     await page.locator('#theme').selectOption('dark');
     await page.locator('#saveSettings').click();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-    await page.locator('#settings').click();
+    await openSettings(page);
     await page.locator('#theme').selectOption('system');
     await page.locator('#saveSettings').click();
     await expect(page.locator('html')).toHaveAttribute('data-theme', /light|dark/);
