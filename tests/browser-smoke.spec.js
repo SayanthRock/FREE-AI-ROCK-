@@ -53,7 +53,7 @@ test.describe('FREE AI ROCK browser smoke', () => {
     await seedSettings(page);
     await mockStreamingProvider(page);
     await page.goto(appUrl);
-    await expect(page.locator('#messages')).toContainText('Ask better questions');
+    await expect(page.locator('#messages')).toContainText('Ask with an image');
     await page.locator('#prompt').fill('Say hello');
     await page.locator('#form').evaluate(form => form.requestSubmit());
     await expect(page.locator('.message.user')).toContainText('Say hello');
