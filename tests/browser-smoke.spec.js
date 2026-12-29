@@ -2,6 +2,11 @@ import { test, expect } from '@playwright/test';
 
 const appUrl = '/index.html';
 
+// UI now defaults to Malayalam; these smoke tests assert the English labels.
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('free-ai-rock-language', 'en'));
+});
+
 async function seedSettings(page) {
   await page.addInitScript(() => {
     localStorage.setItem('free-ai-rock-config', JSON.stringify({
