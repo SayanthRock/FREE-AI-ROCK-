@@ -14,6 +14,26 @@
   `@vercel/analytics` dependency alone does not count visits. Enable it in
   Vercel project settings if wanted (free tier), then add the insights script.
 
+## GitHub Pages (github.io) — same site as Vercel
+- Live URL: https://sayanthrock.github.io/FREE-AI-ROCK-/ (note the trailing
+  hyphen in `FREE-AI-ROCK-`; without it the address is a different repo path).
+- One-time owner step (easiest): repo Settings → Pages → Build and
+  deployment → Source: **Deploy from a branch**, Branch: `main`, folder:
+  `/ (root)`, then Save. `index.html` is at the repo root, so github.io
+  then serves the same file Vercel serves and updates on every merge.
+  If Pages was off or pointing at another branch/folder, github.io kept
+  serving an old copy (or nothing) while Vercel already had the new one —
+  that mismatch is why github.io looked broken while Vercel worked.
+- Alternative: `docs/pages-workflow.yml` is a ready GitHub Actions deploy
+  workflow. The Muse GitHub App cannot create files under
+  `.github/workflows/`, so the owner would copy it to
+  `.github/workflows/pages.yml` and set Source to **GitHub Actions**.
+  Only one of the two routes is needed.
+- `.nojekyll` stops GitHub Pages from running the site through Jekyll, so
+  the HTML/JS is served exactly as committed, like on Vercel.
+- No API key, login, or paid plan is needed; the free AI endpoint is called
+  directly from the browser on both hosts.
+
 ## Firebase — not used, nothing fake
 - This repo has no Firebase config (`google-services.json`, `firebase.json`),
   no Firebase SDK, and no Firebase project is wired to the app.
