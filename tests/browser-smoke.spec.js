@@ -110,4 +110,40 @@ test.describe('FREE AI ROCK browser smoke', () => {
     await page.locator('#saveSettings').click();
     await expect(page.locator('html')).toHaveAttribute('data-theme', /light|dark/);
   });
+
+  test('github oauth session is shown and logout works', async ({ page }) => {
+    let loggedIn = true;
+    await page.route('**/api/auth/github/me', async route => {
+      await route.fulfill({
+        status: 200, contentType: 'application/json',
+        body: JSON.stringify(loggedIn
+          ? { authenticated: true, configured: true, user: { login: 'SayanthRock' } }
+          : { authenticated: false, configured: true, user: null })
+      });
+    });
+    await page.route('**/api/auth/github/logout', async route => {
+      loggedIn = false;
+      await route.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' });
+    });
+    await page.goto(appUrl);
+    await openSettings(page);
+    await expect(page.locator('#ghOauthStatus')).toContainText('Logged in with GitHub as @SayanthRock');
+    await page.locator('#ghOauthLogout').click();
+    await expect(page.locator('#ghOauthStatus')).toContainText('one tap');
+    await expect(page.locator('#ghOauth')).toBeVisible();
+  });
+
+  test('github oauth not configured is stated honestly, no fake login', async ({ page }) => {
+    await page.route('**/api/auth/github/me', async route => {
+      await route.fulfill({
+        status: 200, contentType: 'application/json',
+        body: JSON.stringify({ authenticated: false, configured: false, user: null })
+      });
+    });
+    await page.goto(appUrl);
+    await openSettings(page);
+    await expect(page.locator('#ghOauthStatus')).toContainText('not set up on this site yet');
+    await page.locator('#ghOauth').click();
+    await expect(page.locator('#ghOauthStatus')).toContainText('Owner setup needed');
+  });
 });
