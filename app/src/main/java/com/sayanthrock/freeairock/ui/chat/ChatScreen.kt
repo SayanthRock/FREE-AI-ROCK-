@@ -7,6 +7,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.OutlinedTextField
@@ -46,6 +49,14 @@ fun ChatScreen(viewModel: AppViewModel, modifier: Modifier = Modifier) {
                     .weight(1f)
                     .fillMaxWidth()
             ) {
+                if (messages.isEmpty()) {
+                    item {
+                        Text(
+                            "Ask anything. Free AI works without an API key.",
+                            modifier = Modifier.padding(24.dp)
+                        )
+                    }
+                }
                 items(messages) { message ->
                     ChatBubble(message = message)
                 }
@@ -60,7 +71,11 @@ fun ChatScreen(viewModel: AppViewModel, modifier: Modifier = Modifier) {
                     value = inputText,
                     onValueChange = { inputText = it },
                     modifier = Modifier.weight(1f),
-                    placeholder = { Text("Message AI...") }
+                    placeholder = { Text("Message AI...") },
+                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
+                    keyboardActions = KeyboardActions(onSend = {
+                        if (inputText.isNotBlank()) { viewModel.sendMessage(inputText); inputText = "" }
+                    })
                 )
                 Button(
                     onClick = {

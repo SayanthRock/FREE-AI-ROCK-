@@ -28,18 +28,28 @@ class AppViewModel(
     val chatMessages: StateFlow<List<ChatMessage>> = _chatMessages.asStateFlow()
 
     fun sendMessage(content: String) {
-        val userMsg = ChatMessage(conversationId = 1, role = "user", content = content)
-        val aiMsg = ChatMessage(conversationId = 1, role = "model", content = "Generating...") // Placeholder
-
+        val text = content.trim()
+        if (text.isEmpty()) return
+        val userMsg = ChatMessage(conversationId = 1, role = "user", content = text)
+        val aiMsg = ChatMessage(conversationId = 1, role = "model", content = "Generating...")
         _chatMessages.value = _chatMessages.value + listOf(userMsg, aiMsg)
-
         viewModelScope.launch {
             try {
-                // Temporary fake response for demo purposes
-                val response = "This is a response from FREE AI ROCK for: $content"
+                val history = _chatMessages.value.dropLast(1).takeLast(20).map {
+                    com.sayanthrock.freeairock.data.ai.PollinationsMessage(
+                        role = if (it.role == "model") "assistant" else "user",
+                        content = it.content
+                    )
+                }
+                val response = pollinationsApiService.generateText(
+                    com.sayanthrock.freeairock.data.ai.PollinationsRequest(messages = history, model = "openai")
+                ).trim()
+                if (response.isEmpty()) throw IllegalStateException("Free AI returned an empty reply. Please try again.")
                 _chatMessages.value = _chatMessages.value.dropLast(1) + aiMsg.copy(content = response)
             } catch (e: Exception) {
-                _chatMessages.value = _chatMessages.value.dropLast(1) + aiMsg.copy(content = "Error generating response.")
+                _chatMessages.value = _chatMessages.value.dropLast(1) + aiMsg.copy(
+                    content = "Could not get a free AI reply: ${e.localizedMessage ?: "network error"}. Check internet and try again."
+                )
             }
         }
     }
@@ -52,7 +62,11 @@ class AppViewModel(
         _analysisState.value = CodeAnalysisState.Loading
         viewModelScope.launch {
             try {
-                _analysisState.value = CodeAnalysisState.Success("Analyzed $fileName")
+                if (downloadUrl.isNullOrBlank()) throw IllegalArgumentException("No file URL to analyze.")
+                val code = githubApiService.downloadRawFile(downloadUrl).string()
+                val result = com.sayanthrock.freeairock.data.ai.AiCodeAnalyzer(pollinationsApiService)
+                    .analyzeCode(fileName, code)
+                _analysisState.value = CodeAnalysisState.Success(result)
             } catch (e: Exception) {
                 _analysisState.value = CodeAnalysisState.Error(e.message ?: "Unknown error")
             }
