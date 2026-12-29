@@ -168,10 +168,12 @@
       const eyebrow = empty.querySelector('.eyebrow');
       const h2 = empty.querySelector('h2');
       const p = empty.querySelector('p');
-      if (eyebrow) eyebrow.textContent = t().emptyEyebrow;
-      if (h2) h2.innerHTML = t().emptyTitle;
-      if (p) p.textContent = t().emptyText;
-      empty.querySelectorAll('.suggestion').forEach((b, i) => { if (t().suggestions[i]) b.textContent = t().suggestions[i]; });
+      if (eyebrow && eyebrow.textContent !== t().emptyEyebrow) eyebrow.textContent = t().emptyEyebrow;
+      if (h2 && h2.innerHTML !== t().emptyTitle) h2.innerHTML = t().emptyTitle;
+      if (p && p.textContent !== t().emptyText) p.textContent = t().emptyText;
+      empty.querySelectorAll('.suggestion').forEach((b, i) => {
+        if (t().suggestions[i] && b.textContent !== t().suggestions[i]) b.textContent = t().suggestions[i];
+      });
     }
     renderStoredImages();
   }
