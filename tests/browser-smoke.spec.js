@@ -99,6 +99,57 @@ test.describe('FREE AI ROCK browser smoke', () => {
     await expect(page.locator('#ghStatus')).toContainText('Logged in as @SayanthRock');
   });
 
+  test('google login honestly reports pending setup without firebase config', async ({ page }) => {
+    await page.route('**/api/firebase-config', async route => {
+      await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ configured: false, missing: ['apiKey'] }) });
+    });
+    await page.goto(appUrl);
+    await openSettings(page);
+    await expect(page.locator('#googleStatus')).toContainText('setup is pending');
+    await expect(page.locator('#googleLogin')).toBeDisabled();
+    await expect(page.locator('#googleLogout')).toBeHidden();
+  });
+
+  test('google login signs in and out through firebase auth', async ({ page }) => {
+    await page.route('**/api/firebase-config', async route => {
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          configured: true,
+          config: { apiKey: 'test', authDomain: 'example.firebaseapp.com', projectId: 'example', appId: '1:1:web:test' }
+        })
+      });
+    });
+    await page.route('**/firebasejs/*/firebase-app.js', async route => {
+      await route.fulfill({ status: 200, contentType: 'text/javascript', body: 'export function initializeApp(config){ window.__firebaseConfig = config; return {}; }' });
+    });
+    await page.route('**/firebasejs/*/firebase-auth.js', async route => {
+      await route.fulfill({
+        status: 200,
+        contentType: 'text/javascript',
+        body: [
+          'let listener = null;',
+          'export function getAuth(){ return {}; }',
+          'export class GoogleAuthProvider { setCustomParameters(){} }',
+          'export function onAuthStateChanged(auth, fn){ listener = fn; fn(null); return () => {}; }',
+          'export async function signInWithPopup(){ const user = { displayName: "Test User" }; listener(user); return { user }; }',
+          'export async function signOut(){ listener(null); }'
+        ].join('\n')
+      });
+    });
+    await page.goto(appUrl);
+    await openSettings(page);
+    await expect(page.locator('#googleStatus')).toContainText('Not logged in with Google');
+    await page.locator('#googleLogin').click();
+    await expect(page.locator('#googleStatus')).toContainText('Logged in with Google as Test User');
+    await expect(page.locator('#googleLogout')).toBeVisible();
+    await page.locator('#googleLogout').click();
+    await expect(page.locator('#googleStatus')).toContainText('Logged out of Google');
+    const config = await page.evaluate(() => window.__firebaseConfig);
+    expect(config.projectId).toBe('example');
+  });
+
   test('switches dark, light, and system themes', async ({ page }) => {
     await seedSettings(page);
     await page.goto(appUrl);
