@@ -33,7 +33,7 @@ class MainActivity : ComponentActivity() {
                 val token = secureStorage.getGitHubToken()
 
                 if (!token.isNullOrBlank()) {
-                    requestBuilder.header("Authorization", "Bearer \$token")
+                    requestBuilder.header("Authorization", "Bearer $token")
                 }
 
                 chain.proceed(requestBuilder.build())

@@ -189,3 +189,11 @@ FREE-AI-ROCK-/
 Designed and developed in Kerala, India.
 
 [Explore my GitHub](https://github.com/SayanthRock)
+
+## 🌐 Web app (Vercel) + free AI + login
+
+- Live project: `free-ai-rock.vercel.app` (static `index.html`, see `vercel.json` and `docs/DEPLOY.md`).
+- AI chat works free with no API key and no login (Pollinations free endpoint, rate-limited).
+- Voice: Speak button (speech recognition where the browser supports it) and Listen on replies.
+- Optional GitHub login is verified for real via `api.github.com/user`; token stays in the browser.
+- Firebase is not wired and no fake login is shown; see `docs/DEPLOY.md`.

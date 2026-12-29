@@ -12,6 +12,18 @@ async function seedSettings(page) {
   });
 }
 
+async function mockFreeProvider(page) {
+  await page.route('**/text.pollinations.ai/openai', async route => {
+    const headers = route.request().headers();
+    if (headers.authorization) {
+      await route.fulfill({ status: 402, contentType: 'application/json', body: '{}' });
+      return;
+    }
+    const body = 'data: ' + JSON.stringify({ choices: [{ delta: { content: 'Free hello.' } }] }) + '\n\n' + 'data: [DONE]\n\n';
+    await route.fulfill({ status: 200, contentType: 'text/event-stream', body });
+  });
+}
+
 async function mockStreamingProvider(page) {
   await page.route('**/mock/v1/chat/completions', async route => {
     const body = [
@@ -52,6 +64,26 @@ test.describe('FREE AI ROCK browser smoke', () => {
     await page.locator('#send').click();
     await expect(page.locator('#send')).toContainText('Send');
     await expect(page.locator('#status')).toContainText('Generation stopped');
+  });
+
+  test('free AI works with no key and no login', async ({ page }) => {
+    await mockFreeProvider(page);
+    await page.goto(appUrl);
+    await expect(page.locator('#messages')).toContainText('no API key or login needed');
+    await page.locator('#prompt').fill('Hello free');
+    await page.locator('#form').evaluate(form => form.requestSubmit());
+    await expect(page.locator('.message.assistant')).toContainText('Free hello.');
+  });
+
+  test('github login is verified for real', async ({ page }) => {
+    await page.route('**/api.github.com/user', async route => {
+      await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ login: 'SayanthRock' }) });
+    });
+    await page.goto(appUrl);
+    await page.locator('#settings').click();
+    await page.locator('#ghToken').fill('test-token');
+    await page.locator('#ghLogin').click();
+    await expect(page.locator('#ghStatus')).toContainText('Logged in as @SayanthRock');
   });
 
   test('switches dark, light, and system themes', async ({ page }) => {
