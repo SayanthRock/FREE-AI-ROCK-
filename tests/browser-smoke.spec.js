@@ -111,3 +111,38 @@ test.describe('FREE AI ROCK browser smoke', () => {
     await expect(page.locator('html')).toHaveAttribute('data-theme', /light|dark/);
   });
 });
+
+
+test.describe('FREE AI ROCK UI/UX improvements', () => {
+  test('model picker and top actions stay visible on a phone', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 780 });
+    await page.goto(appUrl);
+    await expect(page.locator('#model')).toBeVisible();
+    await expect(page.locator('#rename')).toBeVisible();
+    await expect(page.locator('#topSettings')).toBeVisible();
+    await expect(page.locator('#mic')).toBeVisible();
+  });
+
+  test('send enables only with text, composer grows, Escape closes settings', async ({ page }) => {
+    await page.goto(appUrl);
+    await expect(page.locator('#send')).toBeDisabled();
+    await page.locator('#prompt').fill('line one\nline two\nline three\nline four');
+    await expect(page.locator('#send')).toBeEnabled();
+    const height = await page.locator('#prompt').evaluate(el => el.getBoundingClientRect().height);
+    expect(height).toBeGreaterThan(70);
+    await openSettings(page);
+    await expect(page.locator('#modal')).toHaveClass(/open/);
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#modal')).not.toHaveClass(/open/);
+  });
+
+  test('settings fields fit a phone screen without sideways overflow', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 780 });
+    await page.goto(appUrl);
+    await openSettings(page);
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(overflow).toBeLessThanOrEqual(0);
+    await expect(page.locator('#ghToken')).toBeVisible();
+    await expect(page.locator('#key')).toBeVisible();
+  });
+});
