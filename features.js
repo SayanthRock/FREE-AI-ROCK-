@@ -222,21 +222,35 @@
     return chats.find((c) => c.title === title) || chats[0];
   }
   function rememberImage(dataUrl, name) {
-    try {
-      const chats = readChats();
-      const chat = activeStoredChat(chats);
-      if (chat) {
-        for (let i = chat.messages.length - 1; i >= 0; i--) {
-          if (chat.messages[i].role === 'user') {
-            chat.messages[i].image = dataUrl;
-            chat.messages[i].imageName = name;
-            break;
-          }
+    // Show it straight away in the user bubble.
+    const bubbles = document.querySelectorAll('.message.user .bubble');
+    const bubble = bubbles[bubbles.length - 1];
+    if (bubble && !bubble.querySelector('img.chat-image')) {
+      const img = document.createElement('img');
+      img.className = 'chat-image'; img.src = dataUrl;
+      img.alt = name || 'Uploaded image';
+      bubble.prepend(img);
+    }
+    // The main script saves the chat only after the reply finishes, so keep
+    // trying to attach the image to the saved chat until it exists.
+    let tries = 0;
+    const persist = () => {
+      tries++;
+      try {
+        const chats = readChats();
+        const chat = activeStoredChat(chats);
+        const user = chat && [...chat.messages].reverse().find((m) => m.role === 'user');
+        if (user) {
+          user.image = dataUrl;
+          user.imageName = name;
+          localStorage.setItem(CHAT_KEY, JSON.stringify(chats));
+          renderStoredImages();
+          return;
         }
-        localStorage.setItem(CHAT_KEY, JSON.stringify(chats));
-      }
-    } catch { /* storage full: the question was still sent */ }
-    renderStoredImages();
+      } catch { /* storage full: the question was still sent */ }
+      if (tries < 40) setTimeout(persist, 500);
+    };
+    persist();
   }
   function renderStoredImages() {
     const chats = readChats();
