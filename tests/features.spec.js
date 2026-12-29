@@ -63,12 +63,16 @@ test.describe('image, language and voice conversation', () => {
       }
       window.SpeechRecognition = FakeRecognition;
       window.webkitSpeechRecognition = FakeRecognition;
-      Object.defineProperty(window, 'speechSynthesis', {
-        value: {
-          cancel() {},
-          speak(u) { window.__spoken.push(u.text); setTimeout(() => u.onend && u.onend(), 30); }
-        }
-      });
+      const fakeSynth = {
+        cancel() {},
+        speak(u) { window.__spoken.push(u.text); setTimeout(() => u.onend && u.onend(), 30); }
+      };
+      try {
+        Object.defineProperty(window, 'speechSynthesis', { value: fakeSynth, configurable: true });
+      } catch {
+        window.speechSynthesis.speak = fakeSynth.speak;
+        window.speechSynthesis.cancel = fakeSynth.cancel;
+      }
     });
     await mockFreeProvider(page);
     await page.goto(appUrl);

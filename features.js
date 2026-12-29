@@ -290,8 +290,13 @@
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text.replace(/[*_`#]/g, ''));
     u.lang = lang === 'ml' ? 'ml-IN' : 'en-IN';
-    u.onend = () => done && done();
-    u.onerror = () => done && done();
+    let finished = false;
+    const finish = () => { if (!finished) { finished = true; done && done(); } };
+    u.onend = finish;
+    u.onerror = finish;
+    // Some browsers never fire onend when no voice is installed; do not
+    // leave the voice conversation stuck waiting for it.
+    setTimeout(finish, Math.min(20000, Math.max(4000, text.length * 120)));
     status(t().speaking);
     speechSynthesis.speak(u);
   }
