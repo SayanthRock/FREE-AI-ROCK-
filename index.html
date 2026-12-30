@@ -1,145 +1,1397 @@
 <!doctype html>
 <html lang="ml" data-theme="dark">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#15191d"><title>FREE AI ROCK</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
-:root{--bg:oklch(15% .018 250);--panel:oklch(20% .02 250);--panel2:oklch(24% .025 250);--line:oklch(35% .03 250);--text:oklch(93% .015 250);--muted:oklch(70% .025 250);--accent:oklch(76% .13 190);--danger:oklch(70% .16 28);--sans:'DM Sans',system-ui,sans-serif;--mono:'Space Mono',monospace}
-[data-theme=light]{color-scheme:light;--bg:oklch(97% .012 190);--panel:oklch(100% .005 190);--panel2:oklch(94% .02 190);--line:oklch(82% .035 190);--text:oklch(22% .03 230);--muted:oklch(48% .035 230);--accent:oklch(55% .14 190)}
-*{box-sizing:border-box}body{margin:0;height:100dvh;overflow:hidden;background:var(--bg);color:var(--text);font-family:var(--sans)}button,input,textarea,select{font:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.shell{height:100%;display:grid;grid-template-columns:296px 1fr}.sidebar{border-right:1px solid var(--line);padding:18px 15px;display:flex;flex-direction:column;gap:16px;background:var(--panel);backdrop-filter:blur(20px)}.brand{display:flex;justify-content:space-between;align-items:center;font-weight:700}.mark{display:inline-grid;place-items:center;width:30px;height:30px;border:1px solid var(--accent);border-radius:10px;color:var(--accent);font:12px var(--mono);margin-right:8px}.icon,.ghost{min-width:42px;min-height:42px;border:0;border-radius:11px;background:transparent;color:var(--muted)}.icon:hover,.ghost:hover{background:var(--panel2);color:var(--text)}.new,.suggestion,.primary,.secondary{border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:var(--panel2);color:var(--text)}.new{font-weight:700}.new:hover,.suggestion:hover{border-color:var(--accent)}.search{display:flex;gap:8px;align-items:center;border:1px solid var(--line);background:var(--bg);border-radius:11px;padding:0 11px}.search input{min-width:0;width:100%;padding:11px 0;border:0;outline:0;background:transparent;color:var(--text)}.history{overflow:auto}.chat{display:flex;width:100%;gap:8px;align-items:center;text-align:left;border:1px solid transparent;border-radius:11px;padding:10px;background:transparent;color:var(--muted)}.chat:hover,.chat.active{background:var(--panel2);color:var(--text);border-color:var(--line)}.chat span:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}.del{opacity:0}.chat:hover .del{opacity:1}.foot{margin-top:auto;border-top:1px solid var(--line);padding-top:10px}.settings{width:100%;border:0;background:transparent;color:var(--muted);padding:11px;text-align:left}.settings:hover{background:var(--panel2);color:var(--text)}.main{min-width:0;display:grid;grid-template-rows:74px 1fr auto}.top{display:flex;align-items:center;justify-content:space-between;padding:0 clamp(14px,5vw,65px);border-bottom:1px solid var(--line);background:var(--panel)}.top h1{font-size:17px;margin:0}.left,.actions{display:flex;align-items:center;gap:10px}.model{color:var(--muted);font-size:13px}.model select,.field input,.field select{border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--text);padding:9px}.messages{overflow:auto;padding:clamp(18px,5vw,70px) clamp(14px,8vw,120px) 28px}.empty{max-width:600px;margin:12vh auto;text-align:center}.eyebrow{font:11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}.empty h2{font-size:clamp(30px,5vw,54px);line-height:1;letter-spacing:-.06em;margin:16px 0}.empty p{color:var(--muted);line-height:1.6}.suggestions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:24px}.message{max-width:780px;margin:0 auto 28px;display:flex;gap:12px;animation:in .25s ease-out}.message.user{justify-content:flex-end}.avatar{width:32px;height:32px;display:grid;place-items:center;flex:none;border:1px solid var(--accent);border-radius:10px;color:var(--accent);font:11px var(--mono)}.bubble{padding:14px 16px;line-height:1.65;border-radius:17px;overflow-wrap:anywhere}.user .bubble{background:var(--accent);color:oklch(18% .03 190);border-radius:17px 17px 4px 17px}.assistant .bubble{background:var(--panel);border:1px solid var(--line);border-radius:17px 17px 17px 4px}.bubble pre{overflow:auto;padding:14px;border-radius:10px;background:var(--bg);font:13px var(--mono);white-space:pre-wrap}.bubble code{font-family:var(--mono);font-size:.9em}.tools{margin-top:5px}.tools button{border:0;background:transparent;color:var(--muted);font-size:12px;padding:4px 7px}.composer-wrap{padding:0 clamp(14px,8vw,120px) max(14px,env(safe-area-inset-bottom))}.status{min-height:20px;color:var(--muted);font-size:12px}.status.error{color:var(--danger)}.composer{max-width:780px;margin:auto;border:1px solid var(--line);background:var(--panel);border-radius:18px;padding:9px}.composer textarea{width:100%;min-height:54px;max-height:180px;resize:none;border:0;outline:0;background:transparent;color:var(--text);padding:8px;line-height:1.5}.composer-row{display:flex;align-items:center;justify-content:space-between}.hint{color:var(--muted);font-size:12px}.send{border:0;border-radius:11px;background:var(--accent);color:oklch(18% .03 190);padding:10px 14px;font-weight:700}.send.stop{background:var(--danger);color:oklch(18% .03 28)}.modal{position:fixed;inset:0;display:none;place-items:center;padding:18px;background:oklch(8% .02 250 / .7);z-index:4}.modal.open{display:grid}.dialog{width:min(620px,100%);max-height:90dvh;overflow:auto;padding:22px;border:1px solid var(--line);border-radius:20px;background:var(--panel)}.dialog-head{display:flex;justify-content:space-between;align-items:center}.dialog h2{font-size:22px}.group{border-top:1px solid var(--line);padding:16px 0}.field{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:12px 0}.field label{color:var(--muted);font-size:14px}.field input{min-width:240px}.dialog-actions{display:flex;justify-content:flex-end;gap:8px}.primary{background:var(--accent);color:oklch(18% .03 190);font-weight:700}.toast{position:fixed;right:18px;bottom:18px;background:var(--panel2);border:1px solid var(--line);padding:11px 14px;border-radius:11px;display:none}.toast.show{display:block}@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@media(max-width:760px){.shell{display:block}.sidebar{position:fixed;z-index:3;inset:0 auto 0 0;width:min(320px,88vw);transform:translateX(-102%);transition:transform .25s}.sidebar.open{transform:none}.mobile{display:inline-grid}.model{display:none}.top{padding:0 13px}.messages{padding:24px 14px}.composer-wrap{padding:0 14px max(12px,env(safe-area-inset-bottom))}.top .actions .ghost{display:none}.empty{margin:16vh auto}.empty h2{font-size:37px}}@media(min-width:761px){.mobile{display:none}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-/* UI/UX improvement layer: bigger touch targets, mobile options kept visible,
-   settings fields no longer overflow, clearer focus/composer/suggestions.
-   No option or handler is removed; this only restyles existing elements. */
-:root{--radius:16px;--shadow:0 18px 50px oklch(0% 0 0 / .28)}
-body{background:radial-gradient(110% 70% at 50% -10%,color-mix(in oklch,var(--accent) 14%,var(--bg)),var(--bg) 55%)}
-.sidebar{box-shadow:var(--shadow)}
-.new{min-height:48px;background:var(--accent);color:oklch(18% .03 190);border-color:transparent}
-.new:hover{filter:brightness(1.07)}
-.search{min-height:48px}.search input{font-size:16px}
-.chat{min-height:48px}.chat .del{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:9px;flex:none}
-.chat:focus-visible .del,.chat:focus-within .del{opacity:1}
-.settings{min-height:48px;border-radius:11px}
-.top{min-height:74px;gap:10px}
-.top h1{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.model select{min-height:44px;max-width:230px}
-.messages{scroll-behavior:smooth;scrollbar-width:thin}
-.empty{max-width:680px}
-.suggestions{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.suggestion{min-height:64px;text-align:left;line-height:1.35;box-shadow:0 8px 24px oklch(0% 0 0 / .14)}
-.suggestion:hover{transform:translateY(-2px)}
-.message{max-width:820px}
-.bubble{font-size:15.5px;box-shadow:0 8px 24px oklch(0% 0 0 / .13);max-width:min(680px,88vw)}
-.tools{display:flex;gap:6px;flex-wrap:wrap}
-.tools button{min-height:36px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel)}
-.tools button:hover{color:var(--text);border-color:var(--accent)}
-.composer{box-shadow:var(--shadow);transition:border-color .2s,box-shadow .2s}
-.composer:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in oklch,var(--accent) 30%,transparent),var(--shadow)}
-.composer textarea{font-size:16px}
-.composer-row{gap:10px;flex-wrap:wrap}
-.send{min-height:48px;min-width:104px;border-radius:13px}
-.send:disabled{opacity:.45;cursor:not-allowed}
-#mic{min-height:48px;border-radius:13px}
-.modal{backdrop-filter:blur(6px)}
-.dialog{box-shadow:var(--shadow)}
-.field{flex-wrap:wrap}
-.field input,.field select{flex:1 1 220px;min-width:0;min-height:46px;font-size:16px}
-.field button{min-height:46px}
-.primary,.secondary{min-height:46px}
-.toast{z-index:6;box-shadow:var(--shadow);max-width:min(92vw,420px)}
-.scrim{display:none}
-@media(max-width:760px){
-  .top{min-height:64px;padding:8px 10px}
-  .left{flex:1;min-width:0;gap:6px}
-  .top h1{max-width:24vw;font-size:15px}
-  /* Model picker and rename/settings stay reachable on phones */
-  .model{display:flex;font-size:0}
-  .model select{max-width:34vw;font-size:13px;padding:8px 6px}
-  .top .actions{gap:2px}
-  .top .actions .ghost{display:inline-grid;place-items:center;min-width:42px}
-  .chat .del{opacity:.65}
-  .suggestions{grid-template-columns:1fr}
-  .suggestion{min-height:52px;text-align:center}
-  .empty{margin:8vh auto}
-  .hint{display:none}
-  .composer-row{justify-content:flex-end}
-  .field{align-items:stretch;flex-direction:column;gap:8px}
-  .field input,.field select,.field button{width:100%}
-  .dialog{padding:18px;border-radius:18px}
-  .scrim{display:block;position:fixed;inset:0;z-index:2;background:oklch(0% 0 0 / .55);opacity:0;pointer-events:none;transition:opacity .25s}
-  .scrim.show{opacity:1;pointer-events:auto}
-  .toast{left:14px;right:14px;bottom:calc(96px + env(safe-area-inset-bottom));text-align:center}
-}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#101518">
+  <meta name="description" content="FREE AI ROCK — Free bilingual Malayalam and English AI assistant with image questions, voice conversation, and privacy-first local storage.">
+  <title>FREE AI ROCK — മലയാളം &amp; English AI</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    (function () {
+      try {
+        var cfg = JSON.parse(localStorage.getItem('free-ai-rock-config') || '{}');
+        var pref = cfg.theme || 'dark';
+        var resolved = pref === 'system'
+          ? (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')
+          : pref;
+        document.documentElement.dataset.theme = resolved === 'light' ? 'light' : 'dark';
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.content = resolved === 'light' ? '#f6f5f0' : '#101518';
+      } catch (e) {}
+    })();
+  </script>
+  <script src="i18n.js"></script>
+</head>
+<body>
+  <div class="shell" id="shell">
+    <!-- ==================== SIDEBAR ==================== -->
+    <aside class="sidebar" id="sidebar" aria-label="Chat history">
+      <div class="brand-row">
+        <a class="brand" href="free-ai-rock.html" title="FREE AI ROCK">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+              <path d="M12 2.5 20.5 7.5v9L12 21.5 3.5 16.5v-9L12 2.5Z"/>
+              <path d="M12 2.5v19M3.5 7.5 12 12.5l8.5-5" opacity="0.6"/>
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <span class="brand-name">FREE AI ROCK</span>
+            <span class="brand-sub" data-i18n="brandSub">2027 സ്റ്റുഡിയോ</span>
+          </span>
+        </a>
+        <button class="icon-btn mobile-only" id="close" type="button" aria-label="Close history">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
 
-.message>div{min-width:0}
-.suggestion{min-width:0}
-@media(max-width:760px){
-  .top{padding:8px}
-  .left{overflow:hidden}
-  .top h1{max-width:18vw}
-  .model{min-width:0;flex:0 1 auto}
-  .model select{width:100%;max-width:30vw}
-  .top .actions .ghost{min-width:38px;min-height:42px}
-  .bubble{max-width:calc(100vw - 96px)}
-}
-@media(prefers-contrast:more){
-  :root{--muted:oklch(82% .02 250);--line:oklch(55% .03 250)}
-  [data-theme=light]{--muted:oklch(34% .035 230);--line:oklch(62% .035 230)}
-}
-</style></head>
-<body><div class="shell"><aside class="sidebar" id="sidebar"><div class="brand"><span><span class="mark">R</span>FREE AI ROCK</span><button class="icon" id="close" aria-label="Close history">×</button></div><button class="new" id="new">＋ New chat</button><label class="search">⌕<input id="search" aria-label="Search conversations" placeholder="Search chats"></label><div class="history" id="history"></div><div class="foot"><button class="settings" id="settings">⚙ Settings</button></div></aside><main class="main"><header class="top"><div class="left"><button class="icon mobile" id="open" aria-label="Open history">☰</button><h1 id="title">New conversation</h1><label class="model">Model <select id="model"><option value="openai">Free AI (no key)</option><option value="gemini-1.5-flash">gemini-1.5-flash (own key)</option><option value="gpt-4o-mini">gpt-4o-mini (own key)</option><option value="llama-3.1-8b-instant">llama-3.1-8b-instant (own key)</option></select></label></div><div class="actions"><button class="ghost" id="rename" aria-label="Rename chat">✎</button><button class="ghost" id="topSettings" aria-label="Open settings">⚙</button></div></header><section class="messages" id="messages" aria-live="polite"></section><div class="composer-wrap"><div class="status" id="status"></div><form class="composer" id="form"><textarea id="prompt" aria-label="Message FREE AI ROCK" placeholder="Ask anything..."></textarea><div class="composer-row"><span class="hint">Enter to send · Shift+Enter for newline</span><span><button class="secondary" id="mic" type="button" aria-label="Speak your message">🎤 Speak</button> <button class="send" id="send">Send ↑</button></span></div></form></div></main></div><div class="modal" id="modal" role="dialog" aria-modal="true"><div class="dialog"><div class="dialog-head"><h2>Workspace settings</h2><button class="icon" id="closeSettings" aria-label="Close settings">×</button></div><div class="group"><b>Appearance</b><div class="field"><label for="theme">Theme</label><select id="theme"><option value="dark">Dark</option><option value="light">Light</option><option value="system">System</option></select></div></div><div class="group"><b>Google login</b><div class="field"><label id="googleStatus">Checking Google login…</label><span><button class="secondary" id="googleLogin" type="button">Continue with Google</button> <button class="secondary" id="googleLogout" type="button" hidden>Log out</button></span></div><p style="color:var(--muted);font-size:12px">Real Google sign-in through Firebase Authentication (free). AI works without login too.</p></div><div class="group"><b>GitHub login</b><div class="field"><label for="ghToken">GitHub token (optional)</label><input id="ghToken" type="password" autocomplete="new-password" spellcheck="false" placeholder="Paste token, never shared"></div><div class="field"><label id="ghStatus">Not logged in. AI works without login.</label><button class="secondary" id="ghLogin" type="button">Verify login</button></div><p style="color:var(--muted);font-size:12px">Login is verified for real with api.github.com/user. Token stays in this browser only. Create one at github.com/settings/tokens with no extra scopes for identity only.</p></div><div class="group"><b>AI provider</b><p style="color:var(--muted);font-size:12px">Default: free AI, no API key needed (rate-limited). Only fill endpoint + key to use your own provider.</p><div class="field"><label for="endpoint">Endpoint</label><input id="endpoint" autocomplete="off" spellcheck="false" placeholder="Leave empty for free AI"></div><div class="field"><label for="key">API key, stored locally</label><input id="key" type="password" autocomplete="new-password" spellcheck="false" placeholder="Optional API key"></div><p style="color:var(--muted);font-size:12px">Keys stay in this browser and are sent only to your configured endpoint. Saved keys and account names are not shown on screen.</p></div><div class="group"><b>Data</b><div class="field"><label>Backup</label><button class="secondary" id="export" type="button">Export JSON</button></div><div class="field"><label>Saved keys</label><button class="secondary" id="clearKeys" type="button">Remove saved keys</button></div><div class="field"><label>Reset</label><button class="secondary" id="clear" type="button">Delete all chats</button></div></div><div class="dialog-actions"><button class="secondary" id="cancel" type="button">Cancel</button><button class="primary" id="saveSettings" type="button">Save settings</button></div></div></div><div class="toast" id="toast" role="status"></div>
-<script>
-const $=s=>document.querySelector(s),CHAT='free-ai-rock-chats',CFG='free-ai-rock-config';const parse=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};let chats=parse(CHAT,[]),cfg={endpoint:'',apiKey:'',theme:'system',ghToken:'',...parse(CFG,{})},id=null,controller=null;delete cfg.ghUser;
-const uid=()=>crypto.randomUUID?.()||Date.now().toString(36),active=()=>chats.find(c=>c.id===id),save=()=>localStorage.setItem(CHAT,JSON.stringify(chats)),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),md=s=>esc(s).replace(/```([\\s\\S]*?)```/g,'<pre>$1</pre>').replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\\*\\*([^*]+)\\*\\*/g,'<strong>$1</strong>').replace(/\\n/g,'<br>');
-function status(x,error=false){$('#status').textContent=x;$('#status').className='status'+(error?' error':'')}function toast(x){$('#toast').textContent=x;$('#toast').classList.add('show');setTimeout(()=>$('#toast').classList.remove('show'),2200)}
-function history(){let q=$('#search').value.toLowerCase();$('#history').innerHTML='';let list=chats.filter(c=>c.title.toLowerCase().includes(q));if(!list.length){$('#history').innerHTML='<p style="color:var(--muted);padding:8px">No conversations yet.</p>';return}list.forEach(c=>{let b=document.createElement('button');b.className='chat '+(c.id===id?'active':'');b.innerHTML='<span>◇</span><span>'+esc(c.title)+'</span><span class="del">×</span>';b.onclick=e=>{if(e.target.classList.contains('del')){chats=chats.filter(x=>x.id!==c.id);if(id===c.id)id=null;save();draw();history();return}id=c.id;draw();history();$('#sidebar').classList.remove('open')};$('#history').append(b)})}
-function draw(){let c=active();$('#title').textContent=c?.title||'New conversation';let box=$('#messages');box.innerHTML='';if(!c||!c.messages.length){box.innerHTML='<div class="empty"><div class="eyebrow">Powerful AI. Simple experience.</div><h2>Ask better questions.<br>Build better things.</h2><p>Free AI works now, no API key or login needed. Speak or type.</p><div class="suggestions"><button class="suggestion">Explain a complex idea</button><button class="suggestion">Review my code</button><button class="suggestion">Plan a project</button></div></div>';box.querySelectorAll('.suggestion').forEach(b=>b.onclick=()=>{$('#prompt').value=b.textContent;$('#prompt').focus()});return}c.messages.forEach((m,i)=>{let r=document.createElement('article');r.className='message '+m.role;r.innerHTML=(m.role==='assistant'?'<div class="avatar">R</div>':'')+'<div><div class="bubble">'+md(m.content)+'</div>'+(m.role==='assistant'?'<div class="tools"><button data-copy="'+i+'">Copy</button><button data-retry="'+i+'">Regenerate</button><button data-speak="'+i+'">Listen</button></div>':'')+'</div>';box.append(r)});box.scrollTop=box.scrollHeight;box.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>navigator.clipboard.writeText(c.messages[+b.dataset.copy].content).then(()=>toast('Copied')));box.querySelectorAll('[data-speak]').forEach(b=>b.onclick=()=>{speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(c.messages[+b.dataset.speak].content);u.lang=/[\u0D00-\u0D7F]/.test(u.text)?'ml-IN':'en-IN';speechSynthesis.speak(u)});box.querySelectorAll('[data-retry]').forEach(b=>b.onclick=()=>send(c.messages[+b.dataset.retry-1]?.content||'',true))}
-function newChat(){id=null;draw();history();$('#prompt').focus()}function ensure(text){if(!id){let c={id:uid(),title:text.slice(0,42)+(text.length>42?'…':''),messages:[],createdAt:Date.now()};chats.unshift(c);id=c.id}return active()}
-async function send(text,retry=false){if(controller||!text.trim())return;let c=ensure(text);if(!retry)c.messages.push({role:'user',content:text});else c.messages=c.messages.slice(0,-1);let answer={role:'assistant',content:''};c.messages.push(answer);$('#prompt').value='';draw();history();controller=new AbortController();$('#send').textContent='Stop ■';$('#send').classList.add('stop');status('Generating…');try{let free=!cfg.endpoint&&!cfg.apiKey;let headers={'Content-Type':'application/json'};if(cfg.apiKey)headers.Authorization='Bearer '+cfg.apiKey;let r=await fetch(cfg.endpoint||'https://text.pollinations.ai/openai',{method:'POST',signal:controller.signal,headers,body:JSON.stringify({model:free?'openai':$('#model').value,messages:c.messages.filter(m=>m.content).map(m=>({role:m.role,content:m.content})),stream:true})});if(!r.ok)throw Error((free?'Free AI is busy or rate-limited (':'Provider returned ')+r.status+'). Wait a little and try again.');if(!(r.headers.get('content-type')||'').includes('text/event-stream')){let d=await r.json().catch(()=>null);answer.content=d?.choices?.[0]?.message?.content||d?.choices?.[0]?.text||'';if(!answer.content)throw Error('AI returned an empty reply. Try again.');status('');return}let reader=r.body?.getReader(),decoder=new TextDecoder(),buffer='';if(!reader)throw Error('Provider did not return a readable stream.');while(true){let {done,value}=await reader.read();if(done)break;buffer+=decoder.decode(value,{stream:true});let lines=buffer.split('\n');buffer=lines.pop();for(let line of lines){if(!line.startsWith('data:'))continue;let payload=line.slice(5).trim();if(payload==='[DONE]')break;try{let d=JSON.parse(payload),delta=d.choices?.[0]?.delta?.content||d.candidates?.[0]?.content?.parts?.[0]?.text||'';if(delta){answer.content+=delta;draw()}}catch{}}}if(!answer.content)throw Error('AI returned an empty reply. Try again.');status('');}catch(e){if(e.name==='AbortError'){status('Generation stopped')}else{answer.content='Could not generate a response. '+e.message;status('Provider error',true)}}finally{controller=null;$('#send').textContent='Send ↑';$('#send').classList.remove('stop');save();draw();history()}}
-$('#form').onsubmit=e=>{e.preventDefault();if(controller)controller.abort();else send($('#prompt').value)};$('#prompt').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('#form').requestSubmit()}};$('#new').onclick=newChat;$('#search').oninput=history;$('#open').onclick=()=>$('#sidebar').classList.add('open');$('#close').onclick=()=>$('#sidebar').classList.remove('open');function openSettings(){ $('#endpoint').value='';$('#endpoint').placeholder=cfg.endpoint?'Saved endpoint hidden — leave empty to keep':'Leave empty for free AI';$('#key').value='';$('#key').placeholder=cfg.apiKey?'Saved key hidden — leave empty to keep':'Optional API key';$('#theme').value=cfg.theme;$('#ghToken').value='';$('#ghToken').placeholder=cfg.ghToken?'Saved token hidden — leave empty to keep':'Paste token, never shared';$('#ghStatus').textContent=cfg.ghToken?'Logged in with GitHub.':'Not logged in. AI works without login.';$('#modal').classList.add('open')}$('#settings').onclick=$('#topSettings').onclick=openSettings;$('#closeSettings').onclick=$('#cancel').onclick=()=>$('#modal').classList.remove('open');$('#saveSettings').onclick=()=>{cfg={...cfg,endpoint:$('#endpoint').value.trim()||cfg.endpoint,apiKey:$('#key').value.trim()||cfg.apiKey,theme:$('#theme').value,ghToken:$('#ghToken').value.trim()||cfg.ghToken};delete cfg.ghUser;localStorage.setItem(CFG,JSON.stringify(cfg));applyTheme();$('#modal').classList.remove('open');toast('Settings saved locally')};$('#clearKeys').onclick=()=>{if(!confirm('Remove saved API key and GitHub token from this browser?'))return;cfg.apiKey='';cfg.ghToken='';delete cfg.ghUser;localStorage.setItem(CFG,JSON.stringify(cfg));openSettings();toast('Saved keys removed')};$('#theme').onchange=()=>{cfg.theme=$('#theme').value;applyTheme()};function applyTheme(){let t=cfg.theme==='system'?(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):cfg.theme;document.documentElement.dataset.theme=t}$('#rename').onclick=()=>{let c=active();if(!c)return;let n=prompt('Conversation name',c.title);if(n?.trim()){c.title=n.trim();save();draw();history()}};$('#export').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(chats,null,2)],{type:'application/json'}));a.download='free-ai-rock-chats.json';a.click()};$('#clear').onclick=()=>{if(confirm('Delete all saved conversations?')){chats=[];id=null;save();draw();history();$('#modal').classList.remove('open')}};$('#ghLogin').onclick=async()=>{let t=$('#ghToken').value.trim();if(!t){$('#ghStatus').textContent='Paste a GitHub token first, or use AI without login.';return}$('#ghStatus').textContent='Verifying with GitHub…';try{let r=await fetch('https://api.github.com/user',{headers:{Authorization:'Bearer '+t,Accept:'application/vnd.github+json'}});if(!r.ok)throw Error('GitHub rejected this token ('+r.status+').');await r.json();cfg.ghToken=t;delete cfg.ghUser;localStorage.setItem(CFG,JSON.stringify(cfg));$('#ghToken').value='';$('#ghStatus').textContent='Logged in with GitHub.';toast('GitHub login verified')}catch(e){$('#ghStatus').textContent=e.message}};
-$('#mic').onclick=()=>{let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){status('Voice input is not supported in this browser. Type instead.',true);return}let rec=new SR();rec.lang='ml-IN';rec.interimResults=false;status('Listening… speak now');rec.onresult=e=>{$('#prompt').value=e.results[0][0].transcript;status('Heard you. Tap Send.')};rec.onerror=()=>status('Could not hear. Check mic permission and try again.',true);rec.start()};
-// UI/UX enhancements only: auto-growing composer, send-button state,
-// Escape/backdrop/scrim closing, focus return. Existing handlers unchanged.
-(function(){
-  var prompt=document.querySelector('#prompt'),send=document.querySelector('#send'),
-      modal=document.querySelector('#modal'),sidebar=document.querySelector('#sidebar'),
-      status=document.querySelector('#status'),hint=document.querySelector('.hint');
-  if(!prompt||!send)return;
-  prompt.placeholder='Ask anything… / \u0D0E\u0D28\u0D4D\u0D24\u0D41\u0D02 \u0D1A\u0D4B\u0D26\u0D3F\u0D15\u0D4D\u0D15\u0D42';
-  if(hint){hint.id='composer-hint';prompt.setAttribute('aria-describedby','composer-hint');}
-  if(status){status.setAttribute('role','status');status.setAttribute('aria-live','polite');}
-  function grow(){prompt.style.height='auto';prompt.style.height=Math.min(prompt.scrollHeight,180)+'px';}
-  function syncSend(){
-    var stopping=/Stop/.test(send.textContent);
-    send.disabled=!stopping&&!prompt.value.trim();
-    send.setAttribute('aria-label',stopping?'Stop generating':'Send message');
-  }
-  prompt.addEventListener('input',function(){grow();syncSend();});
-  document.addEventListener('click',function(e){
-    if(e.target.closest&&e.target.closest('.suggestion'))setTimeout(function(){grow();syncSend();},0);
-  });
-  new MutationObserver(function(){syncSend();}).observe(send,{childList:true,characterData:true,subtree:true});
-  new MutationObserver(function(){grow();syncSend();}).observe(document.querySelector('#messages'),{childList:true});
-  var scrim=document.createElement('div');scrim.className='scrim';scrim.setAttribute('aria-hidden','true');
-  document.body.appendChild(scrim);
-  scrim.addEventListener('click',function(){sidebar.classList.remove('open');});
-  new MutationObserver(function(){scrim.classList.toggle('show',sidebar.classList.contains('open'));})
-    .observe(sidebar,{attributes:true,attributeFilter:['class']});
-  var lastFocus=null;
-  ['#settings','#topSettings'].forEach(function(sel){
-    var b=document.querySelector(sel);
-    if(b)b.addEventListener('click',function(){lastFocus=b;});
-  });
-  modal.addEventListener('click',function(e){if(e.target===modal)document.querySelector('#closeSettings').click();});
-  new MutationObserver(function(){
-    if(modal.classList.contains('open')){var c=document.querySelector('#closeSettings');if(c)c.focus();}
-    else if(lastFocus){lastFocus.focus();lastFocus=null;}
-  }).observe(modal,{attributes:true,attributeFilter:['class']});
-  document.addEventListener('keydown',function(e){
-    if(e.key!=='Escape')return;
-    if(modal.classList.contains('open'))document.querySelector('#closeSettings').click();
-    else if(sidebar.classList.contains('open'))sidebar.classList.remove('open');
-  });
-  grow();syncSend();
-})();
-applyTheme();history();draw();
-</script><script type="module" src="/google-login.js"></script><script src="features.js"></script></body></html>
+      <button class="new-btn" id="new" type="button">
+        <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        <span data-i18n="newChat">പുതിയ ചാറ്റ്</span>
+      </button>
+
+      <label class="search-box">
+        <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="search" type="search" data-i18n-placeholder="searchPlaceholder" data-i18n-aria="searchAria" placeholder="ചാറ്റുകൾ തിരയൂ…" aria-label="Search conversations">
+        <button class="search-clear" id="searchClear" type="button" aria-label="Clear search">
+          <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </label>
+
+      <div class="history" id="history"></div>
+
+      <div class="sidebar-foot">
+        <div class="foot-controls">
+          <button class="foot-pill" id="quickThemeBtn" type="button" aria-label="Toggle theme">
+            <svg class="ico ico-sm" id="themeIconSun" viewBox="0 0 24 24" hidden><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <svg class="ico ico-sm" id="themeIconMoon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+            <span id="quickThemeLabel">Dark</span>
+          </button>
+          <a class="foot-pill" href="free-ai-rock.html" id="landingLink">
+            <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+            <span data-i18n="landingLink">വെബ്‌സൈറ്റ് &amp; APK</span>
+          </a>
+        </div>
+        <button class="settings-btn" id="settings" type="button">
+          <span class="settings-btn-left">
+            <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+            <span data-i18n="settings">ക്രമീകരണങ്ങൾ</span>
+          </span>
+          <span class="mode-tag" id="modeTag">സൗജന്യ AI</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ==================== MAIN ==================== -->
+    <main class="main">
+      <header class="top">
+        <div class="top-left">
+          <button class="icon-btn mobile-only" id="open" type="button" aria-label="Open history">
+            <svg class="ico" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <button class="icon-btn desktop-sidebar-toggle" id="collapseSidebar" type="button" aria-label="Toggle sidebar">
+            <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg>
+          </button>
+          <h1 class="top-title" id="title">പുതിയ സംഭാഷണം</h1>
+          <label class="model-wrap">
+            <span class="model-label" data-i18n="modelLabel">മോഡൽ</span>
+            <select class="model-select" id="model" aria-label="Select AI model">
+              <option value="openai">Free AI (key വേണ്ട)</option>
+              <option value="gemini-1.5-flash">gemini-1.5-flash (സ്വന്തം key)</option>
+              <option value="gpt-4o-mini">gpt-4o-mini (സ്വന്തം key)</option>
+              <option value="llama-3.1-8b-instant">llama-3.1-8b-instant (സ്വന്തം key)</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="top-actions">
+          <button class="lang-toggle-btn" id="headerLangToggle" type="button" aria-label="Switch language Malayalam / English">
+            <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+            <span id="headerLangLabel">EN</span>
+          </button>
+          <button class="icon-btn" id="rename" type="button" aria-label="Rename chat">
+            <svg class="ico" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          </button>
+          <button class="icon-btn" id="topSettings" type="button" aria-label="Open settings">
+            <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <section class="messages" id="messages" aria-live="polite"></section>
+
+      <button class="scroll-bottom" id="scrollBottom" type="button" aria-label="Scroll to bottom">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+      </button>
+
+      <!-- ==================== COMPOSER ==================== -->
+      <div class="composer-wrap">
+        <div class="voice-banner" id="voiceBanner" role="status" aria-live="polite">
+          <div class="voice-banner-left">
+            <span class="wave" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+            <span class="voice-banner-text" id="voiceBannerText">Voice സംഭാഷണം സജീവമാണ്</span>
+          </div>
+          <button class="btn" id="voiceBannerStop" type="button">
+            <svg class="ico ico-sm" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" stroke="none"/></svg>
+            <span data-i18n="voiceStop">Voice നിർത്തൂ</span>
+          </button>
+        </div>
+
+        <div class="status-bar" id="status" role="status" aria-live="polite"></div>
+
+        <div class="image-preview" id="imagePreview">
+          <img id="imagePreviewImg" alt="">
+          <div class="image-preview-meta">
+            <span class="image-preview-name" id="imagePreviewName"></span>
+            <span class="image-preview-size" id="imagePreviewSize"></span>
+          </div>
+          <button class="feature-btn" id="imageRemoveBtn" type="button" data-i18n="remove">നീക്കൂ</button>
+        </div>
+
+        <form class="composer" id="form">
+          <input type="file" id="imageInput" accept="image/*" hidden>
+          <textarea id="prompt" rows="1" aria-label="Message FREE AI ROCK" aria-describedby="composer-hint" placeholder="എന്തും ചോദിക്കൂ…"></textarea>
+          <div class="composer-row">
+            <div class="composer-tools-left">
+              <select class="lang-select" id="language" aria-label="Language / ഭാഷ">
+                <option value="ml">മലയാളം</option>
+                <option value="en">English</option>
+              </select>
+              <button class="feature-btn" id="imageBtn" type="button">
+                <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.5"/><path d="m21 16-5-5L5 20"/></svg>
+                <span data-i18n="image">Image</span>
+              </button>
+              <button class="feature-btn" id="voiceChat" type="button" aria-pressed="false">
+                <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M8 8v8M4 11v2M16 7v10M20 10v4"/></svg>
+                <span id="voiceChatLabel" data-i18n="voiceChat">Voice chat</span>
+              </button>
+            </div>
+            <div class="composer-tools-right">
+              <button class="feature-btn" id="mic" type="button">
+                <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+                <span id="micLabel" data-i18n="speak">സംസാരിക്കൂ</span>
+              </button>
+              <button class="send-btn" id="send" type="submit" disabled>
+                <span id="sendLabel" data-i18n="send">അയക്കൂ</span>
+                <svg class="ico ico-sm" id="sendIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+              </button>
+            </div>
+          </div>
+        </form>
+        <p class="composer-hint" id="composer-hint" data-i18n="hint">Enter അയക്കാൻ · Shift+Enter പുതിയ വരി · Image പേസ്റ്റ് ചെയ്യാം</p>
+      </div>
+    </main>
+  </div>
+
+  <!-- Mobile drawer scrim -->
+  <div class="scrim" id="scrim" aria-hidden="true"></div>
+
+  <!-- Drag & drop image overlay -->
+  <div class="drop-overlay" id="dropOverlay" aria-hidden="true">
+    <div class="drop-card">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.5"/><path d="m21 16-5-5L5 20"/></svg>
+      <h2 data-i18n="dropOverlayTitle">Image ഇവിടെ ഇടൂ</h2>
+      <p data-i18n="dropOverlaySub">AI-യോട് ഇതിനെക്കുറിച്ച് ചോദിക്കാം</p>
+    </div>
+  </div>
+
+  <!-- ==================== SETTINGS DIALOG ==================== -->
+  <dialog class="app-dialog" id="modal" closedby="any" aria-labelledby="settingsHeading">
+    <div class="dialog-head">
+      <h1 id="settingsHeading" data-i18n="settingsTitle">Workspace ക്രമീകരണങ്ങൾ</h1>
+      <button class="icon-btn" id="closeSettings" type="button" aria-label="Close settings">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="dialog-body">
+      <div class="group">
+        <h2 class="group-title">
+          <svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+          <span data-i18n="secLanguage">ഭാഷ (Language)</span>
+        </h2>
+        <div class="lang-cards" role="radiogroup" aria-label="App language">
+          <button class="lang-card" id="langCardMl" type="button" role="radio" aria-checked="true">
+            <span class="lang-card-main">മലയാളം (Malayalam)</span>
+            <span class="lang-card-sub" data-i18n="langMlDesc">പൂർണ്ണ മലയാളം UI, voice, മറുപടി</span>
+          </button>
+          <button class="lang-card" id="langCardEn" type="button" role="radio" aria-checked="false">
+            <span class="lang-card-main">English</span>
+            <span class="lang-card-sub" data-i18n="langEnDesc">Full English UI, voice, replies</span>
+          </button>
+        </div>
+        <label class="toggle-row" for="replyInLang">
+          <span class="toggle-copy">
+            <strong data-i18n="replyLangLabel">തിരഞ്ഞെടുത്ത ഭാഷയിൽ AI മറുപടി</strong>
+            <span data-i18n="replyLangDesc">മലയാളം തിരഞ്ഞെടുക്കുമ്പോൾ AI സ്വാഭാവിക മലയാളത്തിൽ മറുപടി നൽകാൻ നിർദ്ദേശം നൽകും.</span>
+          </span>
+          <input type="checkbox" id="replyInLang" checked>
+        </label>
+      </div>
+
+      <div class="group">
+        <h2 class="group-title">
+          <svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <span data-i18n="secAppearance">രൂപം</span>
+        </h2>
+        <div class="field">
+          <label for="theme" data-i18n="themeLabel">തീം</label>
+          <select id="theme">
+            <option value="dark">ഇരുണ്ടത് (Dark)</option>
+            <option value="light">വെളിച്ചമുള്ളത് (Light)</option>
+            <option value="system">സിസ്റ്റം (System)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="group">
+        <h2 class="group-title">
+          <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M12 22a10 10 0 1 1 7.07-17.07"/><path d="M12 12h9"/></svg>
+          <span data-i18n="secGoogle">Google login</span>
+        </h2>
+        <div class="field">
+          <label id="googleStatus">Checking Google login…</label>
+          <div class="field-actions">
+            <button class="btn" id="googleLogin" type="button" data-i18n="googleBtn">Google-മായി തുടരൂ</button>
+            <button class="btn" id="googleLogout" type="button" data-i18n="googleLogout" hidden>Logout</button>
+          </div>
+        </div>
+        <p class="help-text" data-i18n="googleNote">Firebase Authentication വഴി യഥാർത്ഥ Google sign-in (സൗജന്യം). Login ഇല്ലാതെയും AI പ്രവർത്തിക്കും.</p>
+      </div>
+
+      <div class="group">
+        <h2 class="group-title">
+          <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+          <span data-i18n="secGithub">GitHub login</span>
+        </h2>
+        <div class="field">
+          <label for="ghToken" data-i18n="ghTokenLabel">GitHub token (നിർബന്ധമില്ല)</label>
+          <input id="ghToken" type="password" autocomplete="new-password" spellcheck="false" placeholder="Paste token, never shared">
+        </div>
+        <div class="field">
+          <label id="ghStatus">Not logged in. AI works without login.</label>
+          <button class="btn" id="ghLogin" type="button" data-i18n="ghLoginBtn">Login പരിശോധിക്കൂ</button>
+        </div>
+        <p class="help-text" data-i18n="ghNote">api.github.com/user വഴി യഥാർത്ഥ login പരിശോധിക്കുന്നു. Token ഈ browser-ൽ മാത്രമേ സൂക്ഷിക്കൂ.</p>
+      </div>
+
+      <div class="group">
+        <h2 class="group-title">
+          <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+          <span data-i18n="secProvider">AI സേവനം</span>
+        </h2>
+        <div class="provider-status-pill" id="providerModePill">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="providerModeText"></span>
+        </div>
+        <p class="help-text" data-i18n="providerNote">സാധാരണയായി സൗജന്യ AI പ്രവർത്തിക്കും (rate-limited). സ്വന്തം provider (Gemini/OpenAI/Groq) ഉപയോഗിക്കാൻ മാത്രം endpoint + key നൽകുക.</p>
+        <div class="field">
+          <label for="endpoint" data-i18n="endpointLabel">Endpoint URL</label>
+          <input id="endpoint" autocomplete="off" spellcheck="false" placeholder="Leave empty for free AI">
+        </div>
+        <div class="field">
+          <label for="key" data-i18n="keyLabel">API key (browser-ൽ മാത്രം)</label>
+          <input id="key" type="password" autocomplete="new-password" spellcheck="false" placeholder="Optional API key">
+        </div>
+        <div class="field">
+          <span class="help-text" style="margin:0" data-i18n="providerPrivacy">Key-കൾ ഈ browser-ൽ മാത്രമേ സൂക്ഷിക്കൂ. സേവ് ചെയ്ത key-കളും അക്കൗണ്ട് പേരുകളും സ്ക്രീനിൽ കാണിക്കില്ല.</span>
+          <button class="btn" id="resetEndpoint" type="button" data-i18n="resetFreeBtn" hidden>Free AI-യിലേക്ക് മടങ്ങൂ</button>
+        </div>
+      </div>
+
+      <div class="group">
+        <h2 class="group-title">
+          <svg class="ico ico-sm" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span data-i18n="secData">ഡാറ്റയും സ്വകാര്യതയും</span>
+        </h2>
+        <div class="field">
+          <label data-i18n="backupLabel">ബാക്കപ്പ്</label>
+          <button class="btn" id="export" type="button" data-i18n="exportBtn">JSON Export ചെയ്യൂ</button>
+        </div>
+        <div class="field">
+          <label data-i18n="savedKeysLabel">സേവ് ചെയ്ത key-കൾ</label>
+          <button class="btn" id="clearKeys" type="button" data-i18n="clearKeysBtn">സേവ് ചെയ്ത key-കൾ നീക്കൂ</button>
+        </div>
+        <div class="field">
+          <label data-i18n="resetLabel">റീസെറ്റ്</label>
+          <button class="btn btn-danger" id="clear" type="button" data-i18n="clearBtn">എല്ലാ ചാറ്റുകളും മായ്ക്കൂ</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="dialog-actions">
+      <button class="btn" id="cancel" type="button" data-i18n="cancelBtn">റദ്ദാക്കൂ</button>
+      <button class="btn btn-primary" id="saveSettings" type="button" data-i18n="saveBtn">സേവ് ചെയ്യൂ</button>
+    </div>
+  </dialog>
+
+  <!-- ==================== IMAGE LIGHTBOX ==================== -->
+  <dialog class="app-dialog lightbox-dialog" id="imageLightbox" closedby="any" aria-label="Image preview">
+    <img id="lightboxImg" alt="">
+    <div class="lightbox-bar">
+      <button class="btn" id="closeLightbox" type="button" data-i18n="imageViewClose">അടയ്ക്കൂ</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      const $ = (s) => document.querySelector(s);
+      const CHAT_KEY = 'free-ai-rock-chats';
+      const CFG_KEY = 'free-ai-rock-config';
+      const SIDEBAR_KEY = 'free-ai-rock-sidebar-collapsed';
+
+      const t = () => window.FAR_I18N.t();
+      const getLang = () => window.FAR_I18N.getLang();
+
+      const parse = (k, d) => {
+        try {
+          const val = JSON.parse(localStorage.getItem(k));
+          return val ?? d;
+        } catch {
+          return d;
+        }
+      };
+
+      let chats = parse(CHAT_KEY, []);
+      if (!Array.isArray(chats)) chats = [];
+      let cfg = { endpoint: '', apiKey: '', theme: 'dark', ghToken: '', replyInLang: true, ...parse(CFG_KEY, {}) };
+      delete cfg.ghUser;
+
+      let activeId = null;
+      let controller = null;
+      let pendingImage = null; // { dataUrl, name, sizeLabel }
+      let toastTimer = null;
+      let ghState = cfg.ghToken ? 'loggedIn' : 'notLogged';
+      let ghErrCode = '';
+      let activeSpeakingIdx = -1;
+
+      const uid = () => crypto.randomUUID?.() || (Date.now().toString(36) + Math.random().toString(36).slice(2, 7));
+      const activeChat = () => chats.find((c) => c.id === activeId) || null;
+      const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+      // Safe localStorage persistence with graceful quota handling
+      function saveChats() {
+        try {
+          localStorage.setItem(CHAT_KEY, JSON.stringify(chats));
+        } catch {
+          // Trim oldest embedded images so conversation text is never lost
+          let trimmed = false;
+          for (let i = chats.length - 1; i >= 0; i--) {
+            const msgs = chats[i].messages || [];
+            for (let j = 0; j < msgs.length; j++) {
+              if (msgs[j].image && !(chats[i].id === activeId && j === msgs.length - 2)) {
+                delete msgs[j].image;
+                trimmed = true;
+                try {
+                  localStorage.setItem(CHAT_KEY, JSON.stringify(chats));
+                  toast(t().storageQuotaToast);
+                  return;
+                } catch {}
+              }
+            }
+          }
+          if (trimmed) toast(t().storageQuotaToast);
+        }
+      }
+
+      function saveConfig() {
+        delete cfg.ghUser;
+        try { localStorage.setItem(CFG_KEY, JSON.stringify(cfg)); } catch {}
+        updateModeIndicators();
+      }
+
+      function setStatus(text, isError = false) {
+        const el = $('#status');
+        if (!el) return;
+        el.textContent = text;
+        el.className = 'status-bar' + (isError ? ' error' : '');
+      }
+
+      function toast(text) {
+        const el = $('#toast');
+        if (!el) return;
+        el.textContent = text;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+      }
+
+      // ==================== SAFE MARKDOWN RENDERER ====================
+      function safeUrl(url) {
+        try {
+          const parsed = new URL(url, window.location.origin);
+          if (parsed.protocol === 'http:' || parsed.protocol === 'https:' || parsed.protocol === 'mailto:') {
+            return parsed.href;
+          }
+        } catch {}
+        return '';
+      }
+
+      function renderInline(raw) {
+        const codeStashes = [];
+        let out = esc(raw).replace(/`([^`\n]+)`/g, (_, code) => {
+          const idx = codeStashes.length;
+          codeStashes.push('<code class="inline-code">' + code + '</code>');
+          return '\u0000IC' + idx + '\u0000';
+        });
+        out = out.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+|mailto:[^\s)]+)\)/g, (_, label, href) => {
+          const clean = safeUrl(href.replace(/&amp;/g, '&'));
+          if (!clean) return label;
+          return '<a href="' + esc(clean) + '" target="_blank" rel="noopener noreferrer">' + label + '</a>';
+        });
+        out = out
+          .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+          .replace(/__([^_]+)__/g, '<strong>$1</strong>')
+          .replace(/~~([^~]+)~~/g, '<del>$1</del>')
+          .replace(/(^|[\s(])\*([^*\n]+)\*(?=[\s).,!?:;]|$)/g, '$1<em>$2</em>');
+        out = out.replace(/\u0000IC(\d+)\u0000/g, (_, idx) => codeStashes[+idx] || '');
+        return out;
+      }
+
+      function renderMarkdown(source) {
+        const text = String(source || '').replace(/\r\n/g, '\n');
+        const blocks = [];
+        const withFences = text.replace(/```([^\n`]*)\n?([\s\S]*?)```/g, (_, lang, code) => {
+          const idx = blocks.length;
+          const cleanLang = esc((lang || 'code').trim() || 'code');
+          const cleanCode = esc(code.replace(/\n$/, ''));
+          blocks.push(
+            '<div class="code-block">' +
+              '<div class="code-head"><span>' + cleanLang + '</span>' +
+              '<button type="button" class="code-copy-btn" data-code-copy="' + idx + '">' + esc(t().copyCode) + '</button></div>' +
+              '<pre><code data-code-raw="' + idx + '">' + cleanCode + '</code></pre>' +
+            '</div>'
+          );
+          return '\n\u0000CB' + idx + '\u0000\n';
+        });
+
+        const lines = withFences.split('\n');
+        let html = '';
+        let i = 0;
+
+        while (i < lines.length) {
+          const line = lines[i];
+          const trimmed = line.trim();
+
+          if (!trimmed) { i++; continue; }
+
+          const cbMatch = trimmed.match(/^\u0000CB(\d+)\u0000$/);
+          if (cbMatch) {
+            html += blocks[+cbMatch[1]] || '';
+            i++;
+            continue;
+          }
+
+          const heading = trimmed.match(/^(#{1,3})\s+(.*)$/);
+          if (heading) {
+            const level = heading[1].length;
+            html += '<h' + level + '>' + renderInline(heading[2]) + '</h' + level + '>';
+            i++;
+            continue;
+          }
+
+          if (/^([-*_]){3,}$/.test(trimmed)) {
+            html += '<hr>';
+            i++;
+            continue;
+          }
+
+          if (trimmed.startsWith('>')) {
+            const quoteLines = [];
+            while (i < lines.length && lines[i].trim().startsWith('>')) {
+              quoteLines.push(lines[i].trim().replace(/^>\s?/, ''));
+              i++;
+            }
+            html += '<blockquote>' + quoteLines.map(renderInline).join('<br>') + '</blockquote>';
+            continue;
+          }
+
+          // GFM table
+          if (trimmed.includes('|') && i + 1 < lines.length && /^\s*\|?[\s:-]+\|[\s|:-]+\s*$/.test(lines[i + 1])) {
+            const parseRow = (r) => r.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map((c) => c.trim());
+            const headers = parseRow(line);
+            i += 2;
+            const rows = [];
+            while (i < lines.length && lines[i].trim().includes('|') && lines[i].trim() !== '') {
+              rows.push(parseRow(lines[i]));
+              i++;
+            }
+            html += '<table><thead><tr>' + headers.map((h) => '<th>' + renderInline(h) + '</th>').join('') + '</tr></thead><tbody>' +
+              rows.map((r) => '<tr>' + r.map((c) => '<td>' + renderInline(c) + '</td>').join('') + '</tr>').join('') +
+              '</tbody></table>';
+            continue;
+          }
+
+          if (/^[-*+]\s+/.test(trimmed)) {
+            const items = [];
+            while (i < lines.length && /^\s*[-*+]\s+/.test(lines[i])) {
+              items.push('<li>' + renderInline(lines[i].trim().replace(/^[-*+]\s+/, '')) + '</li>');
+              i++;
+            }
+            html += '<ul>' + items.join('') + '</ul>';
+            continue;
+          }
+
+          if (/^\d+\.\s+/.test(trimmed)) {
+            const items = [];
+            while (i < lines.length && /^\s*\d+\.\s+/.test(lines[i])) {
+              items.push('<li>' + renderInline(lines[i].trim().replace(/^\d+\.\s+/, '')) + '</li>');
+              i++;
+            }
+            html += '<ol>' + items.join('') + '</ol>';
+            continue;
+          }
+
+          const para = [];
+          while (
+            i < lines.length &&
+            lines[i].trim() &&
+            !/^\u0000CB\d+\u0000$/.test(lines[i].trim()) &&
+            !/^(#{1,3})\s+/.test(lines[i].trim()) &&
+            !/^([-*_]){3,}$/.test(lines[i].trim()) &&
+            !lines[i].trim().startsWith('>') &&
+            !/^\s*[-*+]\s+/.test(lines[i]) &&
+            !/^\s*\d+\.\s+/.test(lines[i])
+          ) {
+            para.push(renderInline(lines[i]));
+            i++;
+          }
+          html += '<p>' + para.join('<br>') + '</p>';
+        }
+        return html;
+      }
+
+      // ==================== THEME & SIDEBAR ====================
+      function applyTheme() {
+        const resolved = cfg.theme === 'system'
+          ? (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')
+          : cfg.theme;
+        const finalTheme = resolved === 'light' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = finalTheme;
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.content = finalTheme === 'light' ? '#f6f5f0' : '#101518';
+        $('#themeIconSun').hidden = finalTheme !== 'light';
+        $('#themeIconMoon').hidden = finalTheme === 'light';
+        $('#quickThemeLabel').textContent = finalTheme === 'light' ? t().themeLight.split(' ')[0] : t().themeDark.split(' ')[0];
+      }
+
+      window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => {
+        if (cfg.theme === 'system') applyTheme();
+      });
+
+      function updateModeIndicators() {
+        const isFree = !cfg.endpoint && !cfg.apiKey;
+        const tag = $('#modeTag');
+        if (tag) tag.textContent = isFree ? t().badgeFree : t().badgeCustom;
+        const pillText = $('#providerModeText');
+        if (pillText) pillText.textContent = isFree ? t().providerModeFree : t().providerModeCustom;
+        const resetBtn = $('#resetEndpoint');
+        if (resetBtn) resetBtn.hidden = isFree;
+      }
+
+      function renderGhStatus() {
+        const el = $('#ghStatus');
+        if (!el) return;
+        const d = t();
+        if (ghState === 'loggedIn') el.textContent = d.ghLoggedIn;
+        else if (ghState === 'verifying') el.textContent = d.ghVerifying;
+        else if (ghState === 'pasteFirst') el.textContent = d.ghPasteFirst;
+        else if (ghState === 'rejected') el.textContent = d.ghRejected + ghErrCode + ').';
+        else if (ghState === 'customError') el.textContent = ghErrCode;
+        else el.textContent = d.ghNotLogged;
+      }
+
+      // Restore desktop sidebar collapse preference
+      if (localStorage.getItem(SIDEBAR_KEY) === '1') {
+        $('#shell').classList.add('collapsed');
+      }
+
+      // ==================== HISTORY RENDERING ====================
+      function renderHistory() {
+        const q = $('#search').value.trim().toLowerCase();
+        $('#searchClear').classList.toggle('show', !!q);
+        const list = chats.filter((c) => (c.title || '').toLowerCase().includes(q));
+        const box = $('#history');
+        box.innerHTML = '';
+
+        if (!list.length) {
+          const p = document.createElement('p');
+          p.className = 'history-empty';
+          p.textContent = q ? t().noSearchResults : t().noChats;
+          box.append(p);
+          return;
+        }
+
+        const now = Date.now();
+        const day = 86400000;
+        const groups = { today: [], week: [], older: [] };
+        list.forEach((c) => {
+          const age = now - (c.createdAt || now);
+          if (age < day) groups.today.push(c);
+          else if (age < 7 * day) groups.week.push(c);
+          else groups.older.push(c);
+        });
+
+        const addGroup = (label, items) => {
+          if (!items.length) return;
+          const lbl = document.createElement('div');
+          lbl.className = 'history-group-label';
+          lbl.textContent = label;
+          box.append(lbl);
+
+          items.forEach((c) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'chat-item' + (c.id === activeId ? ' active' : '');
+            btn.dataset.chatId = c.id;
+            btn.innerHTML =
+              '<span class="chat-item-icon" aria-hidden="true">' +
+                '<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg>' +
+              '</span>' +
+              '<span class="chat-item-title">' + esc(c.title || t().title) + '</span>' +
+              '<span class="chat-item-del" role="button" tabindex="0" aria-label="' + esc(t().deleteChatAria) + '">' +
+                '<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>' +
+              '</span>';
+
+            const removeChat = (ev) => {
+              ev.stopPropagation();
+              chats = chats.filter((x) => x.id !== c.id);
+              if (activeId === c.id) activeId = null;
+              saveChats();
+              renderMessages();
+              renderHistory();
+            };
+
+            btn.onclick = (ev) => {
+              if (ev.target.closest('.chat-item-del')) {
+                removeChat(ev);
+                return;
+              }
+              activeId = c.id;
+              renderMessages();
+              renderHistory();
+              closeDrawer();
+            };
+            btn.querySelector('.chat-item-del').onkeydown = (ev) => {
+              if (ev.key === 'Enter' || ev.key === ' ') {
+                ev.preventDefault();
+                removeChat(ev);
+              }
+            };
+            box.append(btn);
+          });
+        };
+
+        addGroup(t().groupToday, groups.today);
+        addGroup(t().groupWeek, groups.week);
+        addGroup(t().groupOlder, groups.older);
+      }
+
+      // ==================== MESSAGES RENDERING ====================
+      const SUGGESTION_ICONS = [
+        '<svg class="ico" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.7.6 1 1.4 1 2.3h6c0-.9.3-1.7 1-2.3A7 7 0 0 0 12 2Z"/></svg>',
+        '<svg class="ico" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>',
+        '<svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 10h8M8 14h5"/></svg>'
+      ];
+
+      function bindBubbleEvents(container, chat) {
+        container.querySelectorAll('.code-copy-btn').forEach((btn) => {
+          btn.onclick = () => {
+            const pre = btn.closest('.code-block')?.querySelector('code');
+            if (!pre) return;
+            navigator.clipboard.writeText(pre.textContent || '').then(() => toast(t().copiedCode));
+          };
+        });
+        container.querySelectorAll('img.chat-image').forEach((img) => {
+          img.onclick = () => openLightbox(img.src, img.alt);
+        });
+        container.querySelectorAll('[data-copy]').forEach((btn) => {
+          btn.onclick = () => {
+            const idx = +btn.dataset.copy;
+            const msg = chat?.messages?.[idx];
+            if (msg) navigator.clipboard.writeText(msg.content).then(() => toast(t().copied));
+          };
+        });
+        container.querySelectorAll('[data-retry]').forEach((btn) => {
+          btn.onclick = () => {
+            const idx = +btn.dataset.retry;
+            const prevUser = chat?.messages?.[idx - 1];
+            if (prevUser) {
+              send(prevUser.content || '', true, prevUser.image ? { dataUrl: prevUser.image, name: prevUser.imageName || 'image' } : null);
+            }
+          };
+        });
+        container.querySelectorAll('[data-speak]').forEach((btn) => {
+          btn.onclick = () => {
+            const idx = +btn.dataset.speak;
+            const msg = chat?.messages?.[idx];
+            if (!msg || !('speechSynthesis' in window)) return;
+            if (activeSpeakingIdx === idx) {
+              speechSynthesis.cancel();
+              activeSpeakingIdx = -1;
+              renderMessages();
+              return;
+            }
+            speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(msg.content.replace(/[*_`#>\[\]]/g, ' '));
+            u.lang = /[\u0D00-\u0D7F]/.test(u.text) ? 'ml-IN' : 'en-IN';
+            const voices = speechSynthesis.getVoices?.() || [];
+            const match = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith(u.lang.toLowerCase())) ||
+                          voices.find((v) => v.lang && v.lang.toLowerCase().startsWith(u.lang.slice(0, 2)));
+            if (match) u.voice = match;
+            activeSpeakingIdx = idx;
+            u.onend = u.onerror = () => { activeSpeakingIdx = -1; renderMessages(); };
+            renderMessages();
+            speechSynthesis.speak(u);
+          };
+        });
+      }
+
+      function buildMessageElement(m, i, isStreaming = false) {
+        const art = document.createElement('article');
+        art.className = 'message ' + m.role + (isStreaming ? ' is-streaming' : '');
+        art.dataset.msgIdx = i;
+
+        const avatarHtml = m.role === 'assistant'
+          ? '<div class="avatar" aria-hidden="true">' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">' +
+                '<path d="M12 2.5 20.5 7.5v9L12 21.5 3.5 16.5v-9L12 2.5Z"/>' +
+              '</svg>' +
+            '</div>'
+          : '';
+
+        const imgHtml = m.image
+          ? '<img class="chat-image" src="' + esc(m.image) + '" alt="' + esc(m.imageName || 'Uploaded image') + '">'
+          : '';
+
+        let contentHtml = '';
+        if (m.role === 'assistant' && !m.content && isStreaming) {
+          contentHtml = '<div class="thinking" aria-label="Thinking"><span></span><span></span><span></span></div>';
+        } else if (m.role === 'assistant') {
+          contentHtml = renderMarkdown(m.content);
+        } else {
+          contentHtml = esc(m.content).replace(/\n/g, '<br>');
+        }
+
+        const isSpeaking = activeSpeakingIdx === i;
+        const toolsHtml = m.role === 'assistant' && !isStreaming && m.content
+          ? '<div class="msg-tools">' +
+              '<button type="button" class="tool-btn" data-copy="' + i + '">' +
+                '<svg class="ico ico-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>' +
+                '<span>' + esc(t().copy) + '</span>' +
+              '</button>' +
+              '<button type="button" class="tool-btn" data-retry="' + i + '">' +
+                '<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>' +
+                '<span>' + esc(t().retry) + '</span>' +
+              '</button>' +
+              '<button type="button" class="tool-btn" data-speak="' + i + '">' +
+                '<svg class="ico ico-sm" viewBox="0 0 24 24">' +
+                  (isSpeaking
+                    ? '<rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" stroke="none"/>'
+                    : '<path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/>') +
+                '</svg>' +
+                '<span>' + esc(isSpeaking ? t().stopListen : t().listen) + '</span>' +
+              '</button>' +
+            '</div>'
+          : '';
+
+        art.innerHTML = avatarHtml + '<div class="msg-col"><div class="bubble">' + imgHtml + contentHtml + '</div>' + toolsHtml + '</div>';
+        return art;
+      }
+
+      function renderMessages(scrollToEnd = true) {
+        const c = activeChat();
+        $('#title').textContent = c?.title || t().title;
+        const box = $('#messages');
+        box.innerHTML = '';
+
+        if (!c || !c.messages.length) {
+          const d = t();
+          const wrap = document.createElement('div');
+          wrap.className = 'empty';
+          wrap.innerHTML =
+            '<div class="hero-emblem" aria-hidden="true">' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">' +
+                '<path d="M12 2.5 20.5 7.5v9L12 21.5 3.5 16.5v-9L12 2.5Z"/>' +
+                '<path d="M12 2.5v19M3.5 7.5 12 12.5l8.5-5" opacity="0.55"/>' +
+              '</svg>' +
+            '</div>' +
+            '<p class="eyebrow">' + esc(d.emptyEyebrow) + '</p>' +
+            '<h2>' + d.emptyTitle + '</h2>' +
+            '<p class="empty-desc">' + esc(d.emptyText) + '</p>' +
+            '<div class="suggestions">' +
+              d.suggestions.map((s, idx) =>
+                '<button type="button" class="suggestion" data-suggest="' + esc(s.prompt) + '">' +
+                  '<span class="suggestion-icon" aria-hidden="true">' + SUGGESTION_ICONS[idx] + '</span>' +
+                  '<span class="suggestion-copy">' +
+                    '<span class="suggestion-title">' + esc(s.title) + '</span><br>' +
+                    '<span class="suggestion-desc">' + esc(s.desc) + '</span>' +
+                  '</span>' +
+                '</button>'
+              ).join('') +
+            '</div>' +
+            '<div class="cap-strip">' +
+              '<span class="cap-item"><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>' + esc(d.capFree) + '</span>' +
+              '<span class="cap-item"><svg class="ico ico-sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.5"/><path d="m21 16-5-5L5 20"/></svg>' + esc(d.capVision) + '</span>' +
+              '<span class="cap-item"><svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>' + esc(d.capBilingual) + '</span>' +
+              '<span class="cap-item"><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M12 3v18M8 8v8M4 11v2M16 7v10M20 10v4"/></svg>' + esc(d.capVoice) + '</span>' +
+            '</div>';
+
+          wrap.querySelectorAll('.suggestion').forEach((btn) => {
+            btn.onclick = () => {
+              $('#prompt').value = btn.dataset.suggest || '';
+              syncComposer();
+              $('#prompt').focus();
+            };
+          });
+          box.append(wrap);
+          updateScrollBtn();
+          return;
+        }
+
+        c.messages.forEach((m, i) => {
+          const isStreaming = !!controller && i === c.messages.length - 1 && m.role === 'assistant';
+          box.append(buildMessageElement(m, i, isStreaming));
+        });
+        bindBubbleEvents(box, c);
+        if (scrollToEnd) box.scrollTop = box.scrollHeight;
+        updateScrollBtn();
+      }
+
+      function updateScrollBtn() {
+        const box = $('#messages');
+        const c = activeChat();
+        const dist = box.scrollHeight - box.scrollTop - box.clientHeight;
+        $('#scrollBottom').classList.toggle('show', !!(c && c.messages.length) && dist > 160);
+      }
+
+      $('#messages').addEventListener('scroll', updateScrollBtn, { passive: true });
+      $('#scrollBottom').onclick = () => {
+        $('#messages').scrollTo({ top: $('#messages').scrollHeight, behavior: 'smooth' });
+      };
+
+      // ==================== COMPOSER & SEND ====================
+      function growPrompt() {
+        const p = $('#prompt');
+        p.style.height = 'auto';
+        p.style.height = Math.min(p.scrollHeight, 190) + 'px';
+      }
+
+      function syncComposer() {
+        growPrompt();
+        const sendBtn = $('#send');
+        const sendLabel = $('#sendLabel');
+        const sendIcon = $('#sendIcon');
+        const stopping = !!controller;
+        sendBtn.classList.toggle('stop', stopping);
+        sendBtn.disabled = !stopping && !$('#prompt').value.trim() && !pendingImage;
+        sendLabel.textContent = stopping ? t().stop : t().send;
+        sendBtn.setAttribute('aria-label', stopping ? t().stopAria : t().sendAria);
+        sendIcon.innerHTML = stopping
+          ? '<rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" stroke="none"/>'
+          : '<path d="M12 19V5M6 11l6-6 6 6"/>';
+      }
+
+      function ensureChat(seedText) {
+        if (!activeId || !activeChat()) {
+          const clean = (seedText || t().title).replace(/\s+/g, ' ').trim();
+          const c = {
+            id: uid(),
+            title: clean.slice(0, 44) + (clean.length > 44 ? '…' : ''),
+            messages: [],
+            createdAt: Date.now()
+          };
+          chats.unshift(c);
+          activeId = c.id;
+        }
+        return activeChat();
+      }
+
+      function newChat() {
+        if (controller) controller.abort();
+        activeId = null;
+        renderMessages();
+        renderHistory();
+        closeDrawer();
+        $('#prompt').focus();
+      }
+
+      async function send(rawText, retry = false, retryImage = null) {
+        if (controller) return;
+        const imgPayload = retry ? retryImage : pendingImage;
+        let text = String(rawText || '').trim();
+        if (!text && imgPayload) text = t().defaultImageQ;
+        if (!text) return;
+
+        const c = ensureChat(text);
+        if (!retry) {
+          const userMsg = { role: 'user', content: text };
+          if (imgPayload?.dataUrl) {
+            userMsg.image = imgPayload.dataUrl;
+            userMsg.imageName = imgPayload.name || 'image';
+          }
+          c.messages.push(userMsg);
+          clearPendingImage();
+        } else {
+          // Replace previous assistant reply on regenerate
+          if (c.messages.length && c.messages[c.messages.length - 1].role === 'assistant') {
+            c.messages.pop();
+          }
+        }
+
+        const answer = { role: 'assistant', content: '' };
+        c.messages.push(answer);
+        const answerIdx = c.messages.length - 1;
+        $('#prompt').value = '';
+        controller = new AbortController();
+        syncComposer();
+        renderMessages(true);
+        renderHistory();
+        setStatus(t().generating);
+
+        const box = $('#messages');
+        let streamBubble = box.querySelector('article[data-msg-idx="' + answerIdx + '"] .bubble');
+        let rafPending = false;
+        const flushStreamBubble = () => {
+          rafPending = false;
+          if (!streamBubble) {
+            streamBubble = box.querySelector('article[data-msg-idx="' + answerIdx + '"] .bubble');
+          }
+          if (!streamBubble) return;
+          const nearBottom = (box.scrollHeight - box.scrollTop - box.clientHeight) < 140;
+          streamBubble.innerHTML = renderMarkdown(answer.content);
+          if (nearBottom) box.scrollTop = box.scrollHeight;
+        };
+        const scheduleBubbleUpdate = () => {
+          if (!rafPending) {
+            rafPending = true;
+            requestAnimationFrame(flushStreamBubble);
+          }
+        };
+
+        try {
+          const isFree = !cfg.endpoint && !cfg.apiKey;
+          const headers = { 'Content-Type': 'application/json' };
+          if (cfg.apiKey) headers.Authorization = 'Bearer ' + cfg.apiKey;
+
+          // Build OpenAI-compatible messages list (including image_url parts for vision)
+          const apiMessages = [];
+          if (cfg.replyInLang !== false && getLang() === 'ml') {
+            apiMessages.push({
+              role: 'system',
+              content: 'Respond in natural, clear Malayalam (മലയാളം) unless the user asks for another language.'
+            });
+          }
+
+          c.messages.forEach((m, idx) => {
+            if (idx === answerIdx || !m.content) return;
+            if (m.role === 'user' && m.image) {
+              apiMessages.push({
+                role: 'user',
+                content: [
+                  { type: 'text', text: m.content },
+                  { type: 'image_url', image_url: { url: m.image } }
+                ]
+              });
+            } else {
+              apiMessages.push({ role: m.role, content: m.content });
+            }
+          });
+
+          const r = await fetch(cfg.endpoint || 'https://text.pollinations.ai/openai', {
+            method: 'POST',
+            signal: controller.signal,
+            headers,
+            body: JSON.stringify({
+              model: isFree ? 'openai' : $('#model').value,
+              messages: apiMessages,
+              stream: true
+            })
+          });
+
+          if (!r.ok) {
+            throw Error((isFree ? t().errBusyFree : t().errProviderStatus) + r.status + t().errWaitRetry);
+          }
+
+          const ct = r.headers.get('content-type') || '';
+          if (!ct.includes('text/event-stream')) {
+            const d = await r.json().catch(() => null);
+            answer.content = d?.choices?.[0]?.message?.content || d?.choices?.[0]?.text || '';
+            if (!answer.content) throw Error(t().errEmptyReply);
+            setStatus('');
+            return;
+          }
+
+          const reader = r.body?.getReader();
+          if (!reader) throw Error(t().errNoStream);
+          const decoder = new TextDecoder();
+          let buffer = '';
+
+          const parseLine = (line) => {
+            const trimmed = line.trim();
+            if (!trimmed.startsWith('data:')) return false;
+            const payload = trimmed.slice(5).trim();
+            if (payload === '[DONE]') return true;
+            try {
+              const d = JSON.parse(payload);
+              const delta = d.choices?.[0]?.delta?.content || d.candidates?.[0]?.content?.parts?.[0]?.text || '';
+              if (delta) {
+                answer.content += delta;
+                scheduleBubbleUpdate();
+              }
+            } catch {}
+            return false;
+          };
+
+          while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            buffer += decoder.decode(value, { stream: true });
+            const lines = buffer.split('\n');
+            buffer = lines.pop() || '';
+            for (const line of lines) {
+              if (parseLine(line)) break;
+            }
+          }
+          if (buffer.trim()) parseLine(buffer);
+          if (!answer.content) throw Error(t().errEmptyReply);
+          setStatus('');
+        } catch (err) {
+          if (err && err.name === 'AbortError') {
+            setStatus(t().stopped);
+          } else {
+            answer.content = t().errCouldNotGenerate + (err?.message || '');
+            setStatus(t().providerError, true);
+          }
+        } finally {
+          controller = null;
+          saveChats();
+          renderMessages(true);
+          renderHistory();
+          syncComposer();
+        }
+      }
+
+      // ==================== IMAGE PREVIEW & LIGHTBOX ====================
+      function setPendingImage(info) {
+        pendingImage = info;
+        const preview = $('#imagePreview');
+        preview.classList.toggle('show', !!info);
+        if (info) {
+          $('#imagePreviewImg').src = info.dataUrl;
+          $('#imagePreviewName').textContent = info.name || 'image';
+          $('#imagePreviewSize').textContent = info.sizeLabel || '';
+          setStatus(t().imageReady);
+        }
+        syncComposer();
+      }
+
+      function clearPendingImage() {
+        setPendingImage(null);
+      }
+
+      const lightbox = $('#imageLightbox');
+      function openLightbox(src, alt) {
+        $('#lightboxImg').src = src;
+        $('#lightboxImg').alt = alt || '';
+        if (typeof lightbox.showModal === 'function') lightbox.showModal();
+        else lightbox.setAttribute('open', '');
+      }
+
+      // ==================== DIALOG HELPERS (Modern Web Guidance) ====================
+      const modal = $('#modal');
+      let supportsDisplayTransition;
+      function canTransitionDisplay() {
+        if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+        if (!window.CSS?.supports?.('transition-behavior', 'allow-discrete') || !document.body) return false;
+        const probe = document.createElement('div');
+        probe.style.cssText = 'transition: display 1s allow-discrete !important; display: block;';
+        document.body.appendChild(probe);
+        getComputedStyle(probe).display;
+        probe.style.display = 'none';
+        supportsDisplayTransition = getComputedStyle(probe).display === 'block';
+        probe.remove();
+        return supportsDisplayTransition;
+      }
+
+      function closeDialog(dlg) {
+        if (!dlg.open) return;
+        dlg.classList.remove('open');
+        const supportsExit = window.CSS?.supports?.('overlay', 'auto') && canTransitionDisplay();
+        if (!supportsExit) {
+          dlg.setAttribute('data-closing', '');
+          const anims = dlg.getAnimations ? dlg.getAnimations({ subtree: true }) : [];
+          Promise.race([
+            Promise.allSettled(anims.map((a) => a.finished)),
+            new Promise((r) => setTimeout(r, 260))
+          ]).then(() => {
+            if (!dlg.hasAttribute('data-closing')) return;
+            dlg.removeAttribute('data-closing');
+            dlg.close();
+          });
+          return;
+        }
+        dlg.close();
+      }
+
+      // Fallback light dismiss where closedby is unsupported (e.g. Safari)
+      if (!('closedBy' in HTMLDialogElement.prototype)) {
+        const outside = (e, dlg) => {
+          const r = dlg.getBoundingClientRect();
+          return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+        document.querySelectorAll('dialog[closedby="any"]').forEach((dlg) => {
+          let pressedOutside = false;
+          dlg.addEventListener('pointerdown', (e) => { pressedOutside = outside(e, dlg); });
+          dlg.addEventListener('pointerup', (e) => {
+            if (pressedOutside && outside(e, dlg)) closeDialog(dlg);
+          });
+        });
+      }
+
+      modal.addEventListener('close', () => {
+        modal.classList.remove('open');
+        modal.removeAttribute('data-closing');
+        modal.returnValue = '';
+      });
+      modal.addEventListener('cancel', () => {
+        modal.classList.remove('open');
+      });
+      $('#closeLightbox').onclick = () => closeDialog(lightbox);
+
+      function openSettings() {
+        $('#endpoint').value = '';
+        $('#endpoint').placeholder = cfg.endpoint ? t().endpointSavedPlaceholder : t().endpointPlaceholder;
+        $('#key').value = '';
+        $('#key').placeholder = cfg.apiKey ? t().keySavedPlaceholder : t().keyPlaceholder;
+        $('#theme').value = cfg.theme;
+        $('#replyInLang').checked = cfg.replyInLang !== false;
+        $('#ghToken').value = '';
+        $('#ghToken').placeholder = cfg.ghToken ? t().ghTokenSavedPlaceholder : t().ghTokenPlaceholder;
+        ghState = cfg.ghToken ? 'loggedIn' : 'notLogged';
+        renderGhStatus();
+        updateModeIndicators();
+        syncLangControls();
+        modal.classList.add('open');
+        if (typeof modal.showModal === 'function') modal.showModal();
+        else modal.setAttribute('open', '');
+      }
+
+      function syncLangControls() {
+        const lang = getLang();
+        $('#language').value = lang;
+        $('#langCardMl').setAttribute('aria-checked', String(lang === 'ml'));
+        $('#langCardEn').setAttribute('aria-checked', String(lang === 'en'));
+        $('#headerLangLabel').textContent = t().headerLangShort;
+        $('#headerLangToggle').title = t().headerLangTitle;
+      }
+
+      // ==================== DRAWER & EVENTS ====================
+      const sidebar = $('#sidebar');
+      const scrim = $('#scrim');
+      const openDrawer = () => {
+        sidebar.classList.add('open');
+        scrim.classList.add('show');
+      };
+      const closeDrawer = () => {
+        sidebar.classList.remove('open');
+        scrim.classList.remove('show');
+      };
+
+      $('#open').onclick = openDrawer;
+      $('#close').onclick = closeDrawer;
+      scrim.onclick = closeDrawer;
+
+      $('#collapseSidebar').onclick = () => {
+        const collapsed = $('#shell').classList.toggle('collapsed');
+        try { localStorage.setItem(SIDEBAR_KEY, collapsed ? '1' : '0'); } catch {}
+      };
+
+      $('#form').onsubmit = (e) => {
+        e.preventDefault();
+        if (controller) controller.abort();
+        else send($('#prompt').value);
+      };
+
+      $('#prompt').addEventListener('input', syncComposer);
+      $('#prompt').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+          e.preventDefault();
+          $('#form').requestSubmit();
+        }
+      });
+
+      $('#new').onclick = newChat;
+      $('#search').oninput = renderHistory;
+      $('#searchClear').onclick = () => { $('#search').value = ''; renderHistory(); $('#search').focus(); };
+
+      $('#settings').onclick = $('#topSettings').onclick = openSettings;
+      $('#closeSettings').onclick = $('#cancel').onclick = () => closeDialog(modal);
+
+      $('#saveSettings').onclick = () => {
+        cfg = {
+          ...cfg,
+          endpoint: $('#endpoint').value.trim() || cfg.endpoint,
+          apiKey: $('#key').value.trim() || cfg.apiKey,
+          theme: $('#theme').value,
+          ghToken: $('#ghToken').value.trim() || cfg.ghToken,
+          replyInLang: $('#replyInLang').checked
+        };
+        saveConfig();
+        applyTheme();
+        closeDialog(modal);
+        toast(t().savedToast);
+      };
+
+      $('#theme').onchange = () => {
+        cfg.theme = $('#theme').value;
+        applyTheme();
+      };
+
+      $('#quickThemeBtn').onclick = () => {
+        const current = document.documentElement.dataset.theme;
+        cfg.theme = current === 'dark' ? 'light' : 'dark';
+        $('#theme').value = cfg.theme;
+        saveConfig();
+        applyTheme();
+      };
+
+      $('#resetEndpoint').onclick = () => {
+        cfg.endpoint = '';
+        cfg.apiKey = '';
+        saveConfig();
+        openSettings();
+        toast(t().resetFreeToast);
+      };
+
+      $('#clearKeys').onclick = () => {
+        if (!confirm(t().confirmClearKeys)) return;
+        cfg.apiKey = '';
+        cfg.ghToken = '';
+        ghState = 'notLogged';
+        saveConfig();
+        openSettings();
+        toast(t().keysRemovedToast);
+      };
+
+      $('#rename').onclick = () => {
+        const c = activeChat();
+        if (!c) return;
+        const n = prompt(t().renamePrompt, c.title);
+        if (n?.trim()) {
+          c.title = n.trim();
+          saveChats();
+          renderMessages(false);
+          renderHistory();
+        }
+      };
+
+      $('#export').onclick = () => {
+        const url = URL.createObjectURL(new Blob([JSON.stringify(chats, null, 2)], { type: 'application/json' }));
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'free-ai-rock-chats.json';
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        toast(t().exportedToast);
+      };
+
+      $('#clear').onclick = () => {
+        if (!confirm(t().confirmClearChats)) return;
+        chats = [];
+        activeId = null;
+        saveChats();
+        renderMessages();
+        renderHistory();
+        closeDialog(modal);
+        toast(t().chatsClearedToast);
+      };
+
+      $('#ghLogin').onclick = async () => {
+        const tok = $('#ghToken').value.trim();
+        if (!tok) {
+          ghState = 'pasteFirst';
+          renderGhStatus();
+          return;
+        }
+        ghState = 'verifying';
+        renderGhStatus();
+        try {
+          const r = await fetch('https://api.github.com/user', {
+            headers: { Authorization: 'Bearer ' + tok, Accept: 'application/vnd.github+json' }
+          });
+          if (!r.ok) {
+            ghState = 'rejected';
+            ghErrCode = String(r.status);
+            renderGhStatus();
+            return;
+          }
+          await r.json();
+          cfg.ghToken = tok;
+          saveConfig();
+          $('#ghToken').value = '';
+          ghState = 'loggedIn';
+          renderGhStatus();
+          toast(t().ghVerifiedToast);
+        } catch (err) {
+          ghState = 'customError';
+          ghErrCode = err?.message || 'Network error';
+          renderGhStatus();
+        }
+      };
+
+      // Global keyboard shortcuts
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && sidebar.classList.contains('open')) {
+          closeDrawer();
+        } else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          if (window.innerWidth <= 760) openDrawer();
+          else $('#shell').classList.remove('collapsed');
+          $('#search').focus();
+        } else if (e.altKey && e.key.toLowerCase() === 'n') {
+          e.preventDefault();
+          newChat();
+        }
+      });
+
+      // Expose clean bridge to features.js
+      window.FAR_APP = {
+        setStatus,
+        toast,
+        setPendingImage,
+        clearPendingImage,
+        hasPendingImage: () => !!pendingImage,
+        syncComposer,
+        applyTheme,
+        renderGhStatus,
+        updateModeIndicators,
+        syncLangControls,
+        renderMessages,
+        renderHistory,
+        openLightbox,
+        isGenerating: () => !!controller
+      };
+
+      // Initial render
+      applyTheme();
+      updateModeIndicators();
+      syncLangControls();
+      renderGhStatus();
+      renderHistory();
+      renderMessages();
+      syncComposer();
+    })();
+  </script>
+  <script type="module" src="/google-login.js"></script>
+  <script src="features.js"></script>
+</body>
+</html>

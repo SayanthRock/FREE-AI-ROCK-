@@ -84,4 +84,51 @@ test.describe('image, language and voice conversation', () => {
     await page.locator('#voiceChat').click();
     await expect(page.locator('#voiceChat')).toHaveAttribute('aria-pressed', 'false');
   });
+
+  test('renders markdown bold, code blocks, and newlines properly', async ({ page }) => {
+    await page.route('**/text.pollinations.ai/openai', async route => {
+      const text = 'Hello **Rock**\nLine two\n```js\nconst a = 1;\n```';
+      const body = 'data: ' + JSON.stringify({ choices: [{ delta: { content: text } }] }) + '\n\n' + 'data: [DONE]\n\n';
+      await route.fulfill({ status: 200, contentType: 'text/event-stream', body });
+    });
+    await page.goto(appUrl);
+    await page.locator('#language').selectOption('en');
+    await page.locator('#prompt').fill('Format check');
+    await page.locator('#form').evaluate(form => form.requestSubmit());
+    await expect(page.locator('.message.assistant strong')).toContainText('Rock');
+    await expect(page.locator('.message.assistant .code-block code')).toContainText('const a = 1;');
+    await expect(page.locator('.message.assistant')).toContainText('Line two');
+  });
+
+  test('header toggle and Settings translate completely between Malayalam and English', async ({ page }) => {
+    await page.goto(appUrl);
+    await page.locator('#topSettings').click();
+    await expect(page.locator('#settingsHeading')).toContainText('ക്രമീകരണങ്ങൾ');
+    await page.locator('#langCardEn').click();
+    await expect(page.locator('#settingsHeading')).toContainText('Workspace settings');
+    await page.locator('#langCardMl').click();
+    await expect(page.locator('#settingsHeading')).toContainText('ക്രമീകരണങ്ങൾ');
+    await page.locator('#closeSettings').click();
+    await page.locator('#headerLangToggle').click();
+    await expect(page.locator('#language')).toHaveValue('en');
+  });
+
+  test('Malayalam UI fits phone screen without horizontal overflow', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 780 });
+    await page.goto(appUrl);
+    const overflowMain = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(overflowMain).toBeLessThanOrEqual(0);
+    await page.locator('#topSettings').click();
+    const overflowSettings = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(overflowSettings).toBeLessThanOrEqual(0);
+  });
+
+  test('overview landing page switches language and has valid links', async ({ page }) => {
+    await page.goto('/free-ai-rock.html');
+    await expect(page.locator('h1')).toContainText('മലയാളത്തിലും');
+    await page.locator('#langBtn').click();
+    await expect(page.locator('h1')).toContainText('Real AI assistant');
+    const hrefs = await page.locator('a[href="#"]').count();
+    expect(hrefs).toBe(0);
+  });
 });

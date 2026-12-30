@@ -2,52 +2,64 @@
 // The public Firebase web config is served by /api/firebase-config from
 // Vercel environment variables. Until the owner adds that config, this
 // module says so honestly and never fakes a signed-in state.
+// Status strings dynamically translate via window.FAR_I18N (Malayalam / English).
 const FIREBASE_VERSION = '10.14.1';
 const loginButton = document.querySelector('#googleLogin');
 const logoutButton = document.querySelector('#googleLogout');
 const statusLabel = document.querySelector('#googleStatus');
 
-function setStatus(text) {
-  if (statusLabel) statusLabel.textContent = text;
+let currentState = { key: 'googleChecking', suffix: '' };
+
+function t() {
+  return window.FAR_I18N ? window.FAR_I18N.t() : null;
 }
 
-function showSignedOut(message) {
+function renderStatus() {
+  if (!statusLabel) return;
+  const dict = t();
+  if (dict && dict[currentState.key]) {
+    statusLabel.textContent = dict[currentState.key] + (currentState.suffix || '');
+  } else {
+    statusLabel.textContent = currentState.suffix || '';
+  }
+}
+
+function setState(key, suffix = '') {
+  currentState = { key, suffix };
+  renderStatus();
+}
+
+if (window.FAR_I18N) {
+  window.FAR_I18N.onChange(renderStatus);
+}
+
+function showSignedOut(stateKey = 'googleSignedOut', suffix = '') {
   if (loginButton) {
     loginButton.hidden = false;
     loginButton.disabled = false;
   }
   if (logoutButton) logoutButton.hidden = true;
-  setStatus(message || 'Not logged in with Google. AI works without login.');
+  setState(stateKey, suffix);
 }
 
-function showSignedIn(user) {
+function showSignedIn() {
   if (loginButton) loginButton.hidden = true;
   if (logoutButton) {
     logoutButton.hidden = false;
     logoutButton.disabled = false;
   }
   // Personal details (name, email) are never put on screen.
-  setStatus('Logged in with Google.');
+  setState('googleSignedIn');
 }
 
-function friendlyError(error) {
+function friendlyErrorState(error) {
   const code = error && error.code ? String(error.code) : '';
-  if (code.includes('unauthorized-domain')) {
-    return 'This domain is not authorized in Firebase yet. The owner must add it in Firebase Console → Authentication → Settings → Authorized domains.';
-  }
-  if (code.includes('popup-closed') || code.includes('cancelled-popup')) {
-    return 'Google sign-in was closed before finishing. Try again.';
-  }
-  if (code.includes('popup-blocked')) {
-    return 'The browser blocked the Google sign-in popup. Allow popups for this site and try again.';
-  }
-  if (code.includes('network-request-failed')) {
-    return 'Network error during Google sign-in. Check the connection and try again.';
-  }
-  if (code.includes('operation-not-allowed')) {
-    return 'Google sign-in is not enabled in Firebase yet. The owner must enable it in Firebase Console → Authentication → Sign-in method.';
-  }
-  return 'Google sign-in failed' + (code ? ' (' + code + ')' : '') + '. Try again.';
+  if (code.includes('unauthorized-domain')) return ['googleErrDomain', ''];
+  if (code.includes('popup-closed') || code.includes('cancelled-popup')) return ['googleErrClosed', ''];
+  if (code.includes('popup-blocked')) return ['googleErrBlocked', ''];
+  if (code.includes('network-request-failed')) return ['googleErrNetwork', ''];
+  if (code.includes('operation-not-allowed')) return ['googleErrDisabled', ''];
+  return ['googleErrGeneric', (code ? ' (' + code + ')' : '') + '.'];
 }
 
 async function loadConfig() {
@@ -63,7 +75,7 @@ async function loadConfig() {
 async function initGoogleLogin() {
   if (!loginButton || !logoutButton || !statusLabel) return;
   loginButton.disabled = true;
-  setStatus('Checking Google login…');
+  setState('googleChecking');
 
   let config = null;
   try {
@@ -76,10 +88,7 @@ async function initGoogleLogin() {
     loginButton.hidden = false;
     loginButton.disabled = true;
     logoutButton.hidden = true;
-    setStatus(
-      'Google login setup is pending: the owner must add the free Firebase ' +
-      'web config in Vercel (see docs/DEPLOY.md). AI and GitHub login still work.'
-    );
+    setState('googlePending');
     return;
   }
 
@@ -100,24 +109,25 @@ async function initGoogleLogin() {
     provider.setCustomParameters({ prompt: 'select_account' });
     signInWithPopup = authModule.signInWithPopup;
     signOut = authModule.signOut;
-    authModule.onAuthStateChanged(auth, user => {
-      if (user) showSignedIn(user);
+    authModule.onAuthStateChanged(auth, (user) => {
+      if (user) showSignedIn();
       else showSignedOut();
     });
   } catch {
     loginButton.disabled = true;
-    setStatus('Google login could not load. Check the connection and reload.');
+    setState('googleLoadFail');
     return;
   }
 
   loginButton.onclick = async () => {
     loginButton.disabled = true;
-    setStatus('Opening Google sign-in…');
+    setState('googleOpening');
     try {
-      const result = await signInWithPopup(auth, provider);
-      showSignedIn(result.user);
+      await signInWithPopup(auth, provider);
+      showSignedIn();
     } catch (error) {
-      showSignedOut(friendlyError(error));
+      const [key, suffix] = friendlyErrorState(error);
+      showSignedOut(key, suffix);
     }
   };
 
@@ -125,10 +135,11 @@ async function initGoogleLogin() {
     logoutButton.disabled = true;
     try {
       await signOut(auth);
-      showSignedOut('Logged out of Google. AI works without login.');
+      showSignedOut('googleLoggedOut');
     } catch (error) {
       logoutButton.disabled = false;
-      setStatus(friendlyError(error));
+      const [key, suffix] = friendlyErrorState(error);
+      setState(key, suffix);
     }
   };
 }

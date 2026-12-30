@@ -30,3 +30,9 @@ Thumbs.db
 *.keystore
 keystore.properties
 secrets.properties
+
+# Node & Playwright
+node_modules/
+playwright-report/
+test-results/
+

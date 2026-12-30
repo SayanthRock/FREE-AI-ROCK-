@@ -1,0 +1,18 @@
+{
+  "name": "FREE AI ROCK",
+  "short_name": "AI ROCK",
+  "description": "Free bilingual Malayalam and English AI assistant with image questions and voice conversation.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#0d1113",
+  "theme_color": "#0d1113",
+  "lang": "ml",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
